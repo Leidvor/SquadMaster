@@ -1,0 +1,122 @@
+# ============================================================
+#   .editorconfig — SquadMaster (VB.NET)
+#   Standard entreprise / Microsoft — indent 4 espaces
+# ============================================================
+
+root = true
+
+
+###############################################################
+#   RÉGLAGES GÉNÉRAUX
+###############################################################
+
+[*]
+charset = utf-8
+indent_style = space
+indent_size = 4
+tab_width = 4
+end_of_line = crlf
+insert_final_newline = false
+trim_trailing_whitespace = true
+
+
+###############################################################
+#   SPÉCIFIQUE VB.NET
+###############################################################
+
+[*.vb]
+
+# ---- Style d’indentation ----
+indent_style = space
+indent_size = 4
+
+# ---- Parenthèses ----
+dotnet_style_parentheses_in_arithmetic_binary_operators = always_for_clarity
+dotnet_style_parentheses_in_relational_binary_operators = always_for_clarity
+dotnet_style_parentheses_in_other_binary_operators = always_for_clarity
+dotnet_style_parentheses_in_other_operators = never_if_unnecessary
+
+# ---- Préférences VB ----
+visual_basic_style_prefer_isnot_expression = true:suggestion
+visual_basic_style_prefer_simplified_object_creation = true:suggestion
+visual_basic_style_unused_value_assignment_preference = unused_local_variable:suggestion
+visual_basic_style_unused_value_expression_statement_preference = unused_local_variable:suggestion
+
+# ---- Ordre des modificateurs (Microsoft Standard) ----
+visual_basic_preferred_modifier_order = _
+partial, _
+default, _
+private, _
+protected, _
+public, _
+friend, _
+notoverridable, _
+overridable, _
+mustoverride, _
+overloads, _
+overrides, _
+mustinherit, _
+notinheritable, _
+static, _
+shared, _
+shadows, _
+readonly, _
+writeonly, _
+dim, _
+const, _
+withevents, _
+widening, _
+narrowing, _
+custom, _
+async, _
+iterator:suggestion
+
+
+###############################################################
+#   RÈGLES .NET COMMUNES (VB + C#)
+###############################################################
+
+[*.{vb,cs}]
+
+# ---- Usings ----
+dotnet_sort_system_directives_first = true
+dotnet_separate_import_directive_groups = true
+
+# ---- Members ----
+dotnet_style_predefined_type_for_locals_parameters_members = true:suggestion
+dotnet_style_predefined_type_for_member_access = true:suggestion
+dotnet_style_qualification_for_field = false:silent
+dotnet_style_qualification_for_property = false:silent
+dotnet_style_qualification_for_method = false:silent
+dotnet_style_qualification_for_event = false:silent
+
+# ---- Expressions ----
+dotnet_style_null_propagation = true:suggestion
+dotnet_style_object_initializer = true:suggestion
+dotnet_style_collection_initializer = true:suggestion
+dotnet_style_prefer_simplified_boolean_expressions = true:suggestion
+dotnet_style_coalesce_expression = true:suggestion
+dotnet_style_prefer_conditional_expression_over_assignment = true:silent
+dotnet_style_prefer_conditional_expression_over_return = true:silent
+
+# ---- Champs ----
+dotnet_style_readonly_field = true:suggestion
+
+# ---- Tuples / anonymes ----
+dotnet_style_explicit_tuple_names = true:suggestion
+dotnet_style_prefer_inferred_tuple_names = true:suggestion
+dotnet_style_prefer_inferred_anonymous_type_member_names = true:suggestion
+
+# ---- Nommage ----
+dotnet_naming_symbols.interface.applicable_kinds = interface
+dotnet_naming_symbols.interface.applicable_accessibilities = *
+dotnet_naming_style.interface_prefix.required_prefix = I
+dotnet_naming_style.interface_prefix.capitalization = pascal_case
+dotnet_naming_rule.interface_should_start_with_i.symbols = interface
+dotnet_naming_rule.interface_should_start_with_i.style = interface_prefix
+dotnet_naming_rule.interface_should_start_with_i.severity = suggestion
+
+
+###############################################################
+#   FIN
+###############################################################
