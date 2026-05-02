@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <RootNamespace>SquadMaster</RootNamespace>
+    <AssemblyName>SquadMaster</AssemblyName>
+    <StartupObject>SquadMaster.Program</StartupObject>
+    <OptionExplicit>On</OptionExplicit>
+    <OptionCompare>Binary</OptionCompare>
+    <OptionStrict>Off</OptionStrict>
+    <OptionInfer>On</OptionInfer>
+    <ApplicationIcon>Assets\Brand\SquadMaster.ico</ApplicationIcon>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
+    <NoWarn>$(NoWarn);CA1416</NoWarn>
+    <DefaultItemExcludes>$(DefaultItemExcludes);artifacts\**</DefaultItemExcludes>
+    <!-- Avec PublishSingleFile : embarque Content (Assets/faces, .ico) dans l'exe ; extrait au runtime (BaseDirectory = dossier d'extraction). -->
+    <IncludeAllContentForSelfExtract>true</IncludeAllContentForSelfExtract>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="App.config" />
+    <None Remove="Assets\Brand\SquadMaster.ico" />
+    <None Remove="Assets\Brand\SquadMaster_icon.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\Brand\SquadMaster_icon.png" />
+    <Resource Include="Assets\Brand\discord.png" />
+    <!-- Copie racine pour chargement WinForms (StartupPath\SquadMaster.ico). -->
+    <Content Include="Assets\Brand\SquadMaster.ico" CopyToOutputDirectory="PreserveNewest" Link="SquadMaster.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Icônes des personnages utilisées dans l'UI WPF -->
+    <Content Include="Assets\faces\**\*.png" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MahApps.Metro.IconPacks.Material" Version="6.2.1" />
+  </ItemGroup>
+</Project>
