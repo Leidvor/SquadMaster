@@ -1,0 +1,6 @@
+<Project>
+  <PropertyGroup>
+    <!-- Conventions MSBuild pour tout projet sous ce dépôt. -->
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+</Project>

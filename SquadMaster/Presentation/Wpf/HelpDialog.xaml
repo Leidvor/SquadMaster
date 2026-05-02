@@ -1,0 +1,345 @@
+<Window x:Class="HelpDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+        Title="Aide — SquadMaster"
+        Width="840"
+        Height="700"
+        MinWidth="760"
+        MinHeight="620"
+        WindowStartupLocation="CenterOwner"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ShowInTaskbar="False"
+        FontFamily="Segoe UI"
+        Foreground="#E8ECF1">
+    <Window.Resources>
+        <ResourceDictionary>
+        <ResourceDictionary.MergedDictionaries>
+            <ResourceDictionary Source="AppScrollbarStyles.xaml" />
+        </ResourceDictionary.MergedDictionaries>
+        <SolidColorBrush x:Key="CardBrush" Color="#171A21" />
+        <SolidColorBrush x:Key="PanelBrush" Color="#1E232D" />
+        <SolidColorBrush x:Key="BorderSoftBrush" Color="#212936" />
+        <SolidColorBrush x:Key="TextBrush" Color="#E8ECF1" />
+        <SolidColorBrush x:Key="SubtleBrush" Color="#AAB3C2" />
+
+        <Style x:Key="SecondaryButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#1E232D" />
+            <Setter Property="Foreground" Value="#E8ECF1" />
+            <Setter Property="BorderBrush" Value="#2B3340" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="12,7" />
+            <Setter Property="Margin" Value="0,0,8,0" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Root" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="4">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="{TemplateBinding Padding}" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Root" Property="Background" Value="#252C39" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Root" Property="Opacity" Value="0.9" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="PrimaryGreenButtonStyle" TargetType="Button" BasedOn="{StaticResource SecondaryButtonStyle}">
+            <Setter Property="Background" Value="#0E8F63" />
+            <Setter Property="BorderBrush" Value="#10B981" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Root"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="4">
+                            <Border.Effect>
+                                <DropShadowEffect Color="#34D399" BlurRadius="16" ShadowDepth="0" Opacity="0.65" />
+                            </Border.Effect>
+                            <Grid>
+                                <Border x:Name="InnerGlow"
+                                        Margin="1"
+                                        CornerRadius="3"
+                                        BorderThickness="2"
+                                        BorderBrush="#7F1D5B42"
+                                        Background="Transparent"
+                                        Opacity="0.75"
+                                        IsHitTestVisible="False">
+                                    <Border.Effect>
+                                        <BlurEffect Radius="4" />
+                                    </Border.Effect>
+                                </Border>
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="{TemplateBinding Padding}" />
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Root" Property="Background" Value="#10A977" />
+                                <Setter TargetName="Root" Property="BorderBrush" Value="#10B981" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Root" Property="Background" Value="#176244" />
+                                <Setter TargetName="Root" Property="BorderBrush" Value="#248A60" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SectionCardStyle" TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource PanelBrush}" />
+            <Setter Property="BorderBrush" Value="{StaticResource BorderSoftBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="16,14" />
+            <Setter Property="Margin" Value="0,0,0,12" />
+        </Style>
+        <Style x:Key="SectionTitleStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="17" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Margin" Value="0,0,0,10" />
+            <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+        </Style>
+        <Style x:Key="BodyTextStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="LineHeight" Value="21" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+        </Style>
+        <Style x:Key="BulletTextStyle" TargetType="TextBlock" BasedOn="{StaticResource BodyTextStyle}">
+            <Setter Property="Margin" Value="0,0,0,6" />
+        </Style>
+        <Style x:Key="StepNumberStyle" TargetType="Border">
+            <Setter Property="Width" Value="24" />
+            <Setter Property="Height" Value="24" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Background" Value="#2A3445" />
+            <Setter Property="BorderBrush" Value="#3A4A63" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Margin" Value="0,0,10,0" />
+        </Style>
+        <Style x:Key="InfoNoteStyle" TargetType="Border">
+            <Setter Property="Background" Value="#1A2533" />
+            <Setter Property="BorderBrush" Value="#33435C" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="Padding" Value="10,8" />
+            <Setter Property="Margin" Value="0,10,0,0" />
+        </Style>
+        <Style x:Key="IconButtonStyle" TargetType="Button" BasedOn="{StaticResource SecondaryButtonStyle}">
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Margin" Value="0" />
+            <Setter Property="MinWidth" Value="32" />
+            <Setter Property="MinHeight" Value="30" />
+            <Setter Property="FontSize" Value="14" />
+        </Style>
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <Border Margin="14" Background="{StaticResource CardBrush}" BorderBrush="{StaticResource BorderSoftBrush}" BorderThickness="1" CornerRadius="10">
+        <Grid Margin="18">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0" Margin="0,0,0,12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Image Source="pack://application:,,,/Assets/Brand/SquadMaster_icon.png" Width="36" Height="36" Margin="0,0,10,0" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" />
+                    <StackPanel>
+                        <TextBlock Text="Aide SquadMaster" FontSize="18" FontWeight="SemiBold" />
+                        <TextBlock Text="Guide complet d’installation, configuration et usage quotidien" Foreground="{StaticResource SubtleBrush}" FontSize="12" Margin="0,2,0,0" />
+                    </StackPanel>
+                </StackPanel>
+                <Button Grid.Column="1"
+                        Width="32"
+                        Height="30"
+                        Margin="12,0,0,0"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Style="{StaticResource IconButtonStyle}"
+                        Click="Close_Click">
+                    <Viewbox Width="12" Height="12">
+                        <iconPacks:PackIconMaterial Width="24" Height="24" Kind="Close" Foreground="{Binding RelativeSource={RelativeSource AncestorType=Button}, Path=Foreground}" />
+                    </Viewbox>
+                </Button>
+            </Grid>
+
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                <StackPanel Margin="0,0,6,0">
+                    <Border Style="{StaticResource SectionCardStyle}">
+                        <StackPanel>
+                            <TextBlock Text="Démarrage rapide (2 minutes)" Style="{StaticResource SectionTitleStyle}" />
+                            <StackPanel Margin="0,2,0,0">
+                                <DockPanel Margin="0,0,0,7">
+                                    <Border Style="{StaticResource StepNumberStyle}" DockPanel.Dock="Left">
+                                        <TextBlock Text="1" HorizontalAlignment="Center" VerticalAlignment="Center" FontWeight="SemiBold" />
+                                    </Border>
+                                    <TextBlock Style="{StaticResource BodyTextStyle}" VerticalAlignment="Center">Lance Dofus (plusieurs fenêtres si besoin), puis clique sur « Rafraîchir ».</TextBlock>
+                                </DockPanel>
+                                <DockPanel Margin="0,0,0,7">
+                                    <Border Style="{StaticResource StepNumberStyle}" DockPanel.Dock="Left">
+                                        <TextBlock Text="2" HorizontalAlignment="Center" VerticalAlignment="Center" FontWeight="SemiBold" />
+                                    </Border>
+                                    <TextBlock Style="{StaticResource BodyTextStyle}" VerticalAlignment="Center">Vérifie la détection des personnages dans le tableau.</TextBlock>
+                                </DockPanel>
+                                <DockPanel Margin="0,0,0,7">
+                                    <Border Style="{StaticResource StepNumberStyle}" DockPanel.Dock="Left">
+                                        <TextBlock Text="3" HorizontalAlignment="Center" VerticalAlignment="Center" FontWeight="SemiBold" />
+                                    </Border>
+                                    <TextBlock Style="{StaticResource BodyTextStyle}" VerticalAlignment="Center">Choisis le chef de groupe via la colonne « Chef de groupe ».</TextBlock>
+                                </DockPanel>
+                                <DockPanel Margin="0,0,0,7">
+                                    <Border Style="{StaticResource StepNumberStyle}" DockPanel.Dock="Left">
+                                        <TextBlock Text="4" HorizontalAlignment="Center" VerticalAlignment="Center" FontWeight="SemiBold" />
+                                    </Border>
+                                    <TextBlock Style="{StaticResource BodyTextStyle}" VerticalAlignment="Center">Sélectionne les comptes à inviter (colonne « Sélection »).</TextBlock>
+                                </DockPanel>
+                                <DockPanel>
+                                    <Border Style="{StaticResource StepNumberStyle}" DockPanel.Dock="Left">
+                                        <TextBlock Text="5" HorizontalAlignment="Center" VerticalAlignment="Center" FontWeight="SemiBold" />
+                                    </Border>
+                                    <TextBlock Style="{StaticResource BodyTextStyle}" VerticalAlignment="Center">Clique « Inviter » ou utilise tes raccourcis globaux.</TextBlock>
+                                </DockPanel>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource SectionCardStyle}">
+                        <StackPanel>
+                            <TextBlock Text="Comprendre les colonnes du tableau" Style="{StaticResource SectionTitleStyle}" />
+                            <TextBlock Style="{StaticResource BodyTextStyle}">
+                                <Run FontWeight="SemiBold">Sélection</Run> inclut ou exclut un compte des actions de groupe.
+                                <LineBreak />
+                                <Run FontWeight="SemiBold">Personnage</Run> affiche le nom détecté depuis le titre de fenêtre Dofus.
+                                <LineBreak />
+                                Pour une fenêtre sans personnage détecté, cette colonne affiche un message explicite
+                                (<Run FontStyle="Italic">« Aucun personnage connecté »</Run>) et le nom de la fenêtre.
+                                <LineBreak />
+                                <Run FontWeight="SemiBold">Initiative</Run> détermine l’ordre de priorité des comptes.
+                            </TextBlock>
+                            <TextBlock Style="{StaticResource BodyTextStyle}" Margin="0,8,0,0">
+                                <Run FontWeight="SemiBold">Raccourci</Run> définit une touche dédiée (optionnel).
+                                <LineBreak />
+                                <Run FontWeight="SemiBold">Répartition</Run> permet d'affecter un personnage à Team 1 (doré) ou Team 2 (vert émeraude).
+                                <LineBreak />
+                                <Run FontWeight="SemiBold">Chef de groupe</Run> désigne le personnage principal.
+                            </TextBlock>
+                            <Border Style="{StaticResource InfoNoteStyle}">
+                                <StackPanel>
+                                    <TextBlock Text="Fenêtres inactives (sans personnage)" FontWeight="SemiBold" FontSize="13" Foreground="#D9E5F8" Margin="0,0,0,3" />
+                                    <TextBlock Style="{StaticResource BodyTextStyle}">
+                                        Les lignes inactives restent visibles, mais les colonnes
+                                        <Run FontWeight="SemiBold">Initiative</Run>,
+                                        <Run FontWeight="SemiBold">Raccourci</Run>,
+                                        <Run FontWeight="SemiBold">Répartition</Run> et
+                                        <Run FontWeight="SemiBold">Chef de groupe</Run> sont masquées.
+                                        Elles ne participent pas aux actions de groupe.
+                                    </TextBlock>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource SectionCardStyle}">
+                        <StackPanel>
+                            <TextBlock Text="Répartition et équipe active (raccourcis)" Style="{StaticResource SectionTitleStyle}" />
+                            <TextBlock Style="{StaticResource BodyTextStyle}">
+                                La colonne <Run FontWeight="SemiBold">Répartition</Run> affecte chaque personnage à
+                                <Run FontWeight="SemiBold">T1</Run> (doré) ou <Run FontWeight="SemiBold">T2</Run> (vert émeraude)
+                                via un switch segmenté.
+                                <LineBreak />
+                                Le switch <Run FontWeight="SemiBold">Équipe active (raccourcis)</Run>, au-dessus du tableau, utilise le même composant visuel :
+                                il ne masque pas l’autre équipe dans la liste — il indique seulement sur quelle équipe portent les raccourcis
+                                <Run FontWeight="SemiBold">Précédent</Run> / <Run FontWeight="SemiBold">Suivant</Run> (Team 1 ou Team 2).
+                            </TextBlock>
+                            <Border Style="{StaticResource InfoNoteStyle}">
+                                <StackPanel>
+                                    <TextBlock Text="Exemple — Donjon Larve" FontWeight="SemiBold" FontSize="13" Foreground="#D9E5F8" Margin="0,0,0,3" />
+                                    <TextBlock Style="{StaticResource BodyTextStyle}">
+                                        Crée une équipe « Larve » avec uniquement les personnages concernés par le donjon.
+                                        Active ensuite cette équipe dans SquadMaster: tes touches de switch ne parcourent plus
+                                        que ces personnages, sans toucher au reste de tes comptes ouverts.
+                                    </TextBlock>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource SectionCardStyle}">
+                        <StackPanel>
+                            <TextBlock Text="Raccourcis globaux (très important)" Style="{StaticResource SectionTitleStyle}" />
+                            <Border Style="{StaticResource InfoNoteStyle}">
+                                <StackPanel>
+                                    <TextBlock Text="Important" FontWeight="SemiBold" FontSize="13" Foreground="#D9E5F8" Margin="0,0,0,3" />
+                                    <TextBlock Style="{StaticResource BodyTextStyle}">
+                                        Les raccourcis globaux fonctionnent uniquement si SquadMaster reste lancé en arrière-plan.
+                                        Si tu quittes complètement l’application, ils sont désactivés.
+                                    </TextBlock>
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource InfoNoteStyle}">
+                                <StackPanel>
+                                    <TextBlock Text="Astuce" FontWeight="SemiBold" FontSize="13" Foreground="#C9F2DE" Margin="0,0,0,3" />
+                                    <TextBlock Style="{StaticResource BodyTextStyle}" Foreground="#D5DDEA">Utilise « Fermer » puis « Masquer et laisser actif » pour envoyer SquadMaster dans la zone de notification sans perdre les raccourcis.</TextBlock>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource SectionCardStyle}">
+                        <StackPanel>
+                            <TextBlock Text="Bonnes pratiques de configuration" Style="{StaticResource SectionTitleStyle}" />
+                            <TextBlock Style="{StaticResource BulletTextStyle}">• Définis d’abord ton chef de groupe, puis tes comptes secondaires.</TextBlock>
+                            <TextBlock Style="{StaticResource BulletTextStyle}">• Attribue des raccourcis simples (F1…F12 / Ctrl+Alt+…).</TextBlock>
+                            <TextBlock Style="{StaticResource BulletTextStyle}">• Vérifie les conflits de touches avec Dofus ou d’autres outils.</TextBlock>
+                            <TextBlock Style="{StaticResource BodyTextStyle}">• Garde une vitesse d’invitation modérée si ton PC ou ton réseau est chargé.</TextBlock>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource SectionCardStyle}">
+                        <StackPanel>
+                            <TextBlock Text="Dépannage rapide" Style="{StaticResource SectionTitleStyle}" />
+                            <TextBlock Style="{StaticResource BulletTextStyle}">• <Run FontWeight="SemiBold">Fenêtres non détectées :</Run> clique « Rafraîchir », vérifie que les clients Dofus sont visibles.</TextBlock>
+                            <TextBlock Style="{StaticResource BulletTextStyle}">• <Run FontWeight="SemiBold">Ordre incorrect :</Run> ajuste l’initiative puis quitte le champ, la ligne se replace automatiquement.</TextBlock>
+                            <TextBlock Style="{StaticResource BulletTextStyle}">• <Run FontWeight="SemiBold">Lignes « vides » :</Run> le message « Aucun personnage connecté » doit apparaître dans la colonne Personnage.</TextBlock>
+                            <TextBlock Style="{StaticResource BulletTextStyle}">• <Run FontWeight="SemiBold">Raccourcis inactifs :</Run> ne quitte pas l’app, masque-la en zone de notification.</TextBlock>
+                            <TextBlock Style="{StaticResource BodyTextStyle}">• <Run FontWeight="SemiBold">Besoin d’aide avancée :</Run> ouvre les logs ou crée un paquet support.</TextBlock>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <Grid Grid.Row="2" Margin="0,14,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock VerticalAlignment="Center" Foreground="{StaticResource SubtleBrush}">
+                    Version: guide intégré SquadMaster
+                </TextBlock>
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <Button Content="Fermer" MinWidth="110" Style="{StaticResource SecondaryButtonStyle}" Click="Close_Click" />
+                    <Button Content="J'ai compris" MinWidth="130" Margin="0,0,0,0" Style="{StaticResource PrimaryGreenButtonStyle}" Click="Close_Click" />
+                </StackPanel>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>
