@@ -7,7 +7,7 @@ Application **Windows** (.NET 8, **WPF**) pour le **multibox Dofus** : détecter
 ## Sommaire
 
 - [Fonctionnalités](#fonctionnalités)
-- [Captures d’écran (à ajouter)](#captures-décran-à-ajouter)
+- [Captures d’écran](#captures-décran)
 - [Prérequis](#prérequis)
 - [Compiler et lancer](#compiler-et-lancer)
 - [Premier usage](#premier-usage)
@@ -44,26 +44,55 @@ Application **Windows** (.NET 8, **WPF**) pour le **multibox Dofus** : détecter
 
 ---
 
-## Captures d’écran (à ajouter)
+## Captures d’écran
 
-Crée un dossier `docs/screenshots/` à la racine du dépôt, ajoute les images puis décommente ou complète les lignes ci-dessous dans ce README.
+### Fenêtre principale
 
-| Fichier suggéré | Contenu à photographier |
-|-----------------|-------------------------|
-| `docs/screenshots/01-fenetre-principale.png` | Fenêtre SquadMaster complète : barre titre, carte **Détection Dofus**, tableau des persos avec une ligne **Chef** (couronne). |
-| `docs/screenshots/02-colonnes-tableau.png` | Zoom sur le tableau : **Sélection**, Personnage, Initiative, Raccourci, **Répartition T1/T2**, Chef. |
-| `docs/screenshots/03-zone-invites.png` | Bas de l’écran ou panneau : boutons **Inviter**, **Ré-inviter**, combo **Profil de vitesse** (invites). |
-| `docs/screenshots/04-parametres-raccourcis.png` | Onglet **Paramètres** : section **Raccourcis généraux** (Afficher, Rafraîchir, Ré-inviter, Préc./Suiv. Team 1 & 2). |
-| `docs/screenshots/05-dofus-bindings.png` | Champ chemin **dofus.json** + bouton **Importer**. |
-| `docs/screenshots/06-equipe-active.png` | Interrupteur **Équipe active** (T1 / T2) au-dessus du tableau, si visible dans ton layout. |
-| `docs/screenshots/07-zone-notification.png` | (Optionnel) Icône SquadMaster dans la **barre des tâches / zone de notification** après « Masquer ». |
-| `docs/screenshots/08-aide.png` | Fenêtre **Aide** (aperçu du guide intégré). |
+Vue d’ensemble : détection Dofus, tableau des persos, chef de groupe (couronne).
 
-Exemple Markdown une fois les fichiers en place :
+![Fenêtre principale SquadMaster](docs/screenshots/01-fenetre-principale.png)
 
-```markdown
-![Fenêtre principale](docs/screenshots/01-fenetre-principale.png)
-```
+### Colonnes du tableau
+
+Sélection, personnage, initiative, raccourci, répartition Team 1 / Team 2, chef de groupe.
+
+![Colonnes du tableau des persos](docs/screenshots/02-colonnes-tableau.png)
+
+### Invitations
+
+Boutons **Inviter** / **Ré-inviter** et profil de vitesse des invites.
+
+![Zone invitations et profil de vitesse](docs/screenshots/03-zone-invites.png)
+
+### Raccourcis (paramètres)
+
+Raccourcis généraux : afficher, rafraîchir, ré-inviter, précédent / suivant par équipe.
+
+![Paramètres — raccourcis généraux](docs/screenshots/04-parametres-raccourcis.png)
+
+### Bindings Dofus
+
+Chemin vers `dofus.json` et import des touches du jeu.
+
+![Import des bindings Dofus](docs/screenshots/05-dofus-bindings.png)
+
+### Équipe active
+
+Sélecteur d’équipe (Team 1 / Team 2) au-dessus du tableau.
+
+![Équipe active Team 1 / Team 2](docs/screenshots/06-equipe-active.png)
+
+### Zone de notification
+
+Application masquée : icône dans la zone de notification (hotkeys toujours actifs).
+
+![Icône SquadMaster — zone de notification](docs/screenshots/07-zone-notification.png)
+
+### Aide intégrée
+
+Fenêtre d’aide et guide d’utilisation.
+
+![Aide SquadMaster](docs/screenshots/08-aide.png)
 
 ---
 
