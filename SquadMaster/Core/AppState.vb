@@ -5,6 +5,7 @@ Option Infer On
 
 Imports System
 Imports System.Collections.Generic
+Imports System.Linq
 
 ''' <summary>
 ''' État applicatif en mémoire pour SquadMaster :
@@ -20,22 +21,47 @@ Public NotInheritable Class AppState
     ''' <summary>Nom du personnage MAIN (si défini).</summary>
     Public Property CurrentMain As String = String.Empty
 
+    ''' <summary>Équipe actuellement active pour le switch/les actions (1 ou 2).</summary>
+    Public Property ActiveTeam As Integer = 1
+
 
     ' ========= Vitesses / profils (stockées sous forme de libellés UI) =========
-    ' On conserve des labels lisibles, pour compat avec la GUI et l'INI.
-    ' Le parsing du facteur (×N) peut être fait côté Services/SendOps si besoin.
+    ' Libellés avec facteur ×N : N est un multiplicateur de vitesse (plus N est grand, plus c’est rapide → délais plus courts).
+
+    ''' <summary>Profil par défaut : ×2 = vitesse de base (référence « normale »).</summary>
+    Public Const DefaultSpeedProfileLabel As String = "Crâ vif (×2.00)"
 
     ''' <summary>Profil de vitesse utilisé pour les invites (libellé UI).</summary>
-    Public Property SpeedInvites As String = "Iop concentré (×1.00)"
+    Public Property SpeedInvites As String = DefaultSpeedProfileLabel
 
     ''' <summary>Profil de vitesse utilisé pour l’auto-follow (libellé UI).</summary>
-    Public Property SpeedAutoFollow As String = "Iop concentré (×1.00)"
+    Public Property SpeedAutoFollow As String = DefaultSpeedProfileLabel
+
+    ''' <summary>Liste unique des profils proposés (WPF + WinForms).</summary>
+    Public Shared Function SpeedProfileLabels() As String()
+        Return {
+            "Féca posé (×0.50)",
+            "Iop concentré (×1.00)",
+            "Crâ vif (×2.00)",
+            "Ouginak en chasse (×5.00)"
+        }
+    End Function
+
+    ''' <summary> Corrige « x »→« × » ou remplace un libellé inconnu par le défaut. </summary>
+    Public Shared Function NormalizeStoredSpeedLabel(stored As String) As String
+        If String.IsNullOrWhiteSpace(stored) Then Return DefaultSpeedProfileLabel
+        Dim arr = SpeedProfileLabels()
+        If arr.Contains(stored) Then Return stored
+        Dim alt = stored.Replace("x"c, "×"c).Replace("X"c, "×"c)
+        If arr.Contains(alt) Then Return alt
+        Return DefaultSpeedProfileLabel
+    End Function
 
 
     ' ========= Hotkeys généraux (chaînes normalisées lisibles) =========
     ' Exemple: "Ctrl+Alt+F", "F14", etc. (laisser vide si non configuré)
 
-    ''' <summary>HK: ouvrir/afficher la fenêtre SquadMaster.</summary>
+    ''' <summary>HK: afficher SquadMaster et le remettre au premier plan.</summary>
     Public Property HK_Open As String = String.Empty
 
     ''' <summary>HK: rafraîchir la liste des fenêtres/comptes.</summary>
@@ -53,6 +79,18 @@ Public NotInheritable Class AppState
     ''' <summary>HK: focus suivant parmi les fenêtres actives connues.</summary>
     Public Property HK_Next As String = String.Empty
 
+    ''' <summary>HK: focus précédent dans Team 1.</summary>
+    Public Property HK_PrevTeam1 As String = String.Empty
+
+    ''' <summary>HK: focus suivant dans Team 1.</summary>
+    Public Property HK_NextTeam1 As String = String.Empty
+
+    ''' <summary>HK: focus précédent dans Team 2.</summary>
+    Public Property HK_PrevTeam2 As String = String.Empty
+
+    ''' <summary>HK: focus suivant dans Team 2.</summary>
+    Public Property HK_NextTeam2 As String = String.Empty
+
 
     ' ========= Touches du jeu (raw + format "sendable") =========
     ' Raw = ce que l’utilisateur choisit (ex: "F14", "Ctrl+W", "Backspace")
@@ -64,18 +102,32 @@ Public NotInheritable Class AppState
     ''' <summary>Touche pour l’auto-follow (raw, telle que saisie par l’utilisateur).</summary>
     Public Property AutoFollowRaw As String = String.Empty
 
-    ''' <summary>Représentation envoyable pour ouvrir le chat (par défaut: Backspace).</summary>
-    Public Property ChatSendable As String = "{Backspace}"
+    ''' <summary>Chemin du fichier de bindings Dofus (dofus.json) utilisé pour l'import automatique des touches.</summary>
+    Public Property DofusBindingsPath As String = String.Empty
+
+    ''' <summary>Représentation envoyable pour ouvrir le chat (vide = aucune touche).</summary>
+    Public Property ChatSendable As String = String.Empty
 
     ''' <summary>Représentation envoyable pour l’auto-follow (par défaut: Ctrl+W → ^w).</summary>
     Public Property AutoFollowSendable As String = "^w"
+
+    ' ========= Préférences UI =========
+
+    ''' <summary>Démarre automatiquement SquadMaster à l'ouverture de session Windows.</summary>
+    Public Property StartWithWindows As Boolean = False
+
+    ''' <summary>Active ou désactive l'affichage des notifications in-app.</summary>
+    Public Property NotificationsEnabled As Boolean = True
+
+    ''' <summary>Demande une confirmation avant les actions potentiellement risquées (ex: envoi groupé).</summary>
+    Public Property ConfirmSensitiveActions As Boolean = True
 
 
     ' ========= Utilitaires =========
 
     ''' <summary>
-    ''' Extrait un facteur numérique depuis un libellé de vitesse de type
-    ''' "Nom (×1.50)". Retourne 1.0 si non parsable.
+    ''' Extrait le multiplicateur de vitesse N depuis un libellé « … (×N) » (plus N est grand, plus l’action est rapide).
+    ''' Retourne 1.0 si non parsable.
     ''' </summary>
     Public Shared Function ParseSpeedFactor(label As String) As Double
         If String.IsNullOrWhiteSpace(label) Then Return 1.0
@@ -97,14 +149,13 @@ Public NotInheritable Class AppState
     End Function
 
     ''' <summary>
-    ''' Calcule une temporisation (en millisecondes) en appliquant un libellé de vitesse.
-    ''' Exemple: BaseDelayMs=120, label "Crâ vif (×1.50)" → 180 ms.
+    ''' Délai en ms après application du profil : <c>délai = base / N</c> (×5 → 5× plus rapide, ×0,5 → 2× plus lent).
     ''' </summary>
     Public Shared Function ApplySpeed(BaseDelayMs As Integer, speedLabel As String) As Integer
         Dim factor = ParseSpeedFactor(speedLabel)
-        Dim v As Double = BaseDelayMs * factor
+        If factor <= 0.0R Then factor = 1.0R
+        Dim v As Double = BaseDelayMs / factor
         If v < 0 Then v = 0
-        ' Clamp raisonnable (0..5000ms) pour éviter des valeurs aberrantes
         If v > 5000 Then v = 5000
         Return CInt(Math.Round(v))
     End Function
