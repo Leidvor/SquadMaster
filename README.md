@@ -44,9 +44,7 @@ Application **Windows** (.NET 8, **WPF**) pour le **multibox Dofus** : détecter
 
 ---
 
-## Captures d’écran (à ajouter)
-
-Crée un dossier `docs/screenshots/` à la racine du dépôt, ajoute les images puis décommente ou complète les lignes ci-dessous dans ce README.
+## Captures d’écran
 
 | Fichier suggéré | Contenu à photographier |
 |-----------------|-------------------------|
