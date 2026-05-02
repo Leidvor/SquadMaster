@@ -1,9 +1,28 @@
-﻿
+
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.14.36623.8 d17.14
+# Visual Studio Version 18
+VisualStudioVersion = 18.5.11723.231
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{F184B08F-C81C-45F6-A57F-5ABD9991F28F}") = "SquadMaster", "SquadMaster\SquadMaster.vbproj", "{D90887C6-3E3F-4E58-A0AE-5CF7565E66FB}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "docs", "docs", "{E4B2F7A2-8C4D-4E1F-9A3B-2D7E6F1A0C5D}"
+	ProjectSection(SolutionItems) = preProject
+		SquadMaster\Docs\Architecture.md = SquadMaster\Docs\Architecture.md
+		SquadMaster\Docs\NonRegressionMatrix.md = SquadMaster\Docs\NonRegressionMatrix.md
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "outils", "outils", "{F1A0E9D8-C7B6-4A5F-8E3D-2C1B0A9F8E7D}"
+	ProjectSection(SolutionItems) = preProject
+		SquadMaster\tools\Sync-FaceAssets.ps1 = SquadMaster\tools\Sync-FaceAssets.ps1
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{A9B8C7D6-E5F4-4A3B-9C8D-7E6F5A4B3C2D}"
+	ProjectSection(SolutionItems) = preProject
+		.editorconfig = .editorconfig
+		Directory.Build.props = Directory.Build.props
+		README.md = README.md
+		.gitignore = .gitignore
+	EndProjectSection
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

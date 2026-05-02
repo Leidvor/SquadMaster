@@ -33,7 +33,8 @@ Public Module Log
     Public Sub OpenLogsFolder()
         Try
             Process.Start(New ProcessStartInfo With {.UseShellExecute = True, .FileName = _logsDir})
-        Catch
+        Catch ex As Exception
+            Debug.WriteLine("OpenLogsFolder failed: " & ex.Message)
         End Try
     End Sub
 
@@ -72,7 +73,8 @@ Public Module Log
                 Dim archived = Path.Combine(_logsDir, $"squadmaster-{DateTime.Now:yyyyMMdd-HHmmss}.log")
                 File.Move(_logPath, archived)
             End If
-        Catch
+        Catch ex As Exception
+            Debug.WriteLine("RotateIfNeeded failed: " & ex.Message)
         End Try
     End Sub
 
