@@ -1,11 +1,20 @@
 # SquadMaster
 
-Application **Windows** (.NET 8, **WPF**) pour le **multibox Dofus** : détecter les fenêtres clients Unity, piloter le **chef de groupe**, envoyer des **invitations** et des **raccourcis globaux** (changement de fenêtre, affichage de l’outil, etc.) sans quitter le jeu.
+SquadMaster est un outil **Windows** **open source** pour le **multicompte Dofus Unity**, pensé comme une alternative moderne à **Dofus Organizer**. Détectez les fenêtres clients, pilotez le chef de groupe, envoyez des **invitations de groupe** et des **raccourcis globaux** — changement de fenêtre, affichage de l’outil — sans quitter le jeu.
+
+## Téléchargement
+
+| | Lien |
+|---|---|
+| **Site officiel** | [appsgard.com/squadmaster](https://appsgard.com/squadmaster) |
+| **Dernière version** | [GitHub Releases (latest)](https://github.com/Leidvor/SquadMaster/releases/latest) |
+| **Historique** | [Toutes les releases](https://github.com/Leidvor/SquadMaster/releases) |
 
 ---
 
 ## Sommaire
 
+- [Téléchargement](#téléchargement)
 - [Fonctionnalités](#fonctionnalités)
 - [Captures d’écran](#captures-décran)
 - [Prérequis](#prérequis)
@@ -29,10 +38,10 @@ Application **Windows** (.NET 8, **WPF**) pour le **multibox Dofus** : détecter
 
 | Domaine | Détail |
 |--------|--------|
-| **Détection** | Repère les fenêtres Dofus (Unity `UnityWndClass`, processus `dofus*.exe` / `dofusunity.exe`), extrait le **nom du personnage** depuis le titre. |
+| **Fenêtres** | **Gestion des fenêtres** Dofus Unity (`UnityWndClass`, processus `dofus*.exe` / `dofusunity.exe`), extraction du **nom du personnage** depuis le titre. |
 | **Grille** | Tableau avec sélection, initiative, raccourci perso, répartition **Team 1 / Team 2**, chef de groupe (MAIN), icône de classe. |
 | **Tri** | MAIN en tête, puis **initiative décroissante**, puis nom. |
-| **Invitations** | Le **chef** envoie `/invite <nom>` dans le chat du jeu (collage + Entrée), avec temporisations et **profils de vitesse** ; option **ré-inviter** la dernière sélection. |
+| **Invitations** | Le **chef** envoie des **invitations de groupe** (`/invite <nom>`) dans le chat du jeu (collage + Entrée), avec temporisations et **profils de vitesse** ; option **ré-inviter** la dernière sélection. |
 | **Focus** | **Précédent / Suivant** par équipe (Team 1 et Team 2) selon l’**ordre initiative** ; raccourci par personnage pour activer une fenêtre. |
 | **Hotkeys** | Raccourcis **globaux** (afficher l’app, rafraîchir, ré-inviter, switch équipe 1/2) + **conflits** signalés dans l’UI. |
 | **Dofus** | Import optionnel des touches depuis le fichier **bindings** du jeu (`dofus.json`). |
@@ -251,8 +260,11 @@ Télécharge les PNG manquants dans `Assets/faces/` (voir l’en-tête du script
 
 ## Liens utiles
 
-- [SDK .NET 8](https://dotnet.microsoft.com/download/dotnet/8.0)  
-- [Discord SquadMaster](https://discord.gg/9C4y6Tyuex) (lien présent dans l’application)
+- [Site officiel — présentation et téléchargement](https://appsgard.com/squadmaster)
+- [Dernière release (Windows)](https://github.com/Leidvor/SquadMaster/releases/latest)
+- [Historique des releases](https://github.com/Leidvor/SquadMaster/releases)
+- [SDK .NET 8](https://dotnet.microsoft.com/download/dotnet/8.0)
+- [Discord SquadMaster](https://discord.gg/9C4y6Tyuex)
 
 ---
 

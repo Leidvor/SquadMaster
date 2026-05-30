@@ -6,6 +6,9 @@
     <UseWindowsForms>true</UseWindowsForms>
     <RootNamespace>SquadMaster</RootNamespace>
     <AssemblyName>SquadMaster</AssemblyName>
+    <Description>Outil Windows open source pour le multicompte Dofus Unity — alternative moderne à Dofus Organizer.</Description>
+    <PackageProjectUrl>https://appsgard.com/squadmaster</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/Leidvor/SquadMaster</RepositoryUrl>
     <StartupObject>SquadMaster.Program</StartupObject>
     <OptionExplicit>On</OptionExplicit>
     <OptionCompare>Binary</OptionCompare>
