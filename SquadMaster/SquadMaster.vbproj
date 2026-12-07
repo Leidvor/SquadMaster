@@ -6,7 +6,7 @@
     <UseWindowsForms>true</UseWindowsForms>
     <RootNamespace>SquadMaster</RootNamespace>
     <AssemblyName>SquadMaster</AssemblyName>
-    <Description>Outil Windows open source pour le multicompte Dofus Unity — alternative moderne à Dofus Organizer.</Description>
+    <Description>Outil Windows libre (GPL-3.0) pour le multicompte Dofus Unity — alternative moderne à Dofus Organizer.</Description>
     <PackageProjectUrl>https://appsgard.com/squadmaster</PackageProjectUrl>
     <RepositoryUrl>https://github.com/Leidvor/SquadMaster</RepositoryUrl>
     <StartupObject>SquadMaster.Program</StartupObject>
@@ -19,7 +19,7 @@
     <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
     <NoWarn>$(NoWarn);CA1416</NoWarn>
     <DefaultItemExcludes>$(DefaultItemExcludes);artifacts\**</DefaultItemExcludes>
-    <!-- Avec PublishSingleFile : embarque Content (Assets/faces, .ico) dans l'exe ; extrait au runtime (BaseDirectory = dossier d'extraction). -->
+    <!-- Avec PublishSingleFile : embarque Content (.ico) dans l'exe ; extrait au runtime (BaseDirectory = dossier d'extraction). -->
     <IncludeAllContentForSelfExtract>true</IncludeAllContentForSelfExtract>
   </PropertyGroup>
 
@@ -37,8 +37,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <!-- Icônes des personnages utilisées dans l'UI WPF -->
-    <Content Include="Assets\faces\**\*.png" CopyToOutputDirectory="PreserveNewest" />
+    <!-- Portraits Ankama : jamais embarqués ni publiés (voir Utils/FaceAssets.vb et THIRD-PARTY-NOTICES.md). -->
+    <None Remove="Assets\faces\**" />
+    <Content Remove="Assets\faces\**" />
   </ItemGroup>
 
   <ItemGroup>

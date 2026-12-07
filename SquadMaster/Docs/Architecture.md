@@ -10,7 +10,7 @@
 - **`Presentation/WinForms/`** : surfaces WinForms réutilisées ou héritées du flux existant.
 - **`Utils/`** : utilitaires transverses (texte des hotkeys, helpers).
 - **`Assets/Brand/`** : marque (icône app, image fenêtre, Discord) — référencées dans le `.vbproj` et en `pack://` dans le XAML.
-- **`Assets/faces/`** : portraits de classes (copiés en sortie pour l’UI).
+- **Portraits de classes** : œuvres d’Ankama, **non versionnées et non distribuées**. Facultatifs, ils sont lus dans `%LOCALAPPDATA%\SquadMaster\faces` (ou `Assets/faces/` en développement local, ignoré par Git) via `Utils/FaceAssets.vb`. Sans eux, l’UI affiche des emplacements vides.
 - **`tools/`** : scripts PowerShell hors runtime (ex. `Sync-FaceAssets.ps1`).
 - **`My Project/`** : assembly info, ressources .resx vides/minimales, `Application.myapp` (projet VB classique conservé pour compatibilité outillage).
 

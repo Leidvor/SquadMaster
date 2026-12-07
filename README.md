@@ -1,6 +1,6 @@
 # SquadMaster
 
-SquadMaster est un outil **Windows** **open source** pour le **multicompte Dofus Unity**, pensé comme une alternative moderne à **Dofus Organizer**. Détectez les fenêtres clients, pilotez le chef de groupe, envoyez des **invitations de groupe** et des **raccourcis globaux** — changement de fenêtre, affichage de l’outil — sans quitter le jeu.
+SquadMaster est un outil **Windows** **libre et gratuit** (licence [GPL-3.0](LICENSE)) pour le **multicompte Dofus Unity**, pensé comme une alternative moderne à **Dofus Organizer**. Détectez les fenêtres clients, pilotez le chef de groupe, envoyez des **invitations de groupe** et des **raccourcis globaux** — changement de fenêtre, affichage de l’outil — sans quitter le jeu.
 
 ## Téléchargement
 
@@ -240,21 +240,33 @@ Un bouton permet d’**ouvrir le dossier des logs**. Le **paquet support** agrè
 | `SquadMaster/Infrastructure/` | INI, interop Win32. |
 | `SquadMaster/Presentation/Wpf/` | UI principale (XAML + `MainWindow` partiels). |
 | `SquadMaster/Presentation/WinForms/` | UI secondaire / héritage. |
-| `SquadMaster/Assets/` | Icônes, Discord, portraits `faces/`. |
+| `SquadMaster/Assets/` | Icônes et logo Discord (les portraits ne sont pas versionnés). |
 | `SquadMaster/tools/` | Scripts (ex. `Sync-FaceAssets.ps1`). |
 | `SquadMaster/Docs/` | Architecture, matrice de non-régression. |
 
 Plus de détail : [Architecture](SquadMaster/Docs/Architecture.md) · [Non-régression](SquadMaster/Docs/NonRegressionMatrix.md).
 
-### Script des visages
+### Portraits des personnages (facultatifs)
 
-Depuis le dossier `SquadMaster` :
+Les portraits de classes sont des œuvres d’**Ankama**. Ils ne sont **ni versionnés ni distribués** avec SquadMaster : sans eux, l’application fonctionne normalement et affiche des emplacements vides.
+
+Pour les afficher sur votre propre machine, depuis le dossier `SquadMaster` :
 
 ```powershell
 .\tools\Sync-FaceAssets.ps1
 ```
 
-Télécharge les PNG manquants dans `Assets/faces/` (voir l’en-tête du script).
+Le script les télécharge dans `%LOCALAPPDATA%\SquadMaster\faces`, où l’application les lit. Ils restent sur votre poste, pour un usage personnel.
+
+---
+
+## Licence
+
+SquadMaster est distribué sous licence **GNU GPL v3.0** : vous pouvez l’utiliser, l’étudier, le modifier et le redistribuer, à condition que toute version redistribuée reste sous la même licence, avec son code source. Texte complet : [LICENSE](LICENSE).
+
+Copyright © 2025-2026 Lucas Gourmelon (Leidvor).
+
+Composants tiers et marques : voir [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). **Dofus** est une marque d’**Ankama**. SquadMaster est un projet indépendant, ni affilié à Ankama ni approuvé par elle.
 
 ---
 

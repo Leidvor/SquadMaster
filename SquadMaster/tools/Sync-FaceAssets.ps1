@@ -1,15 +1,19 @@
-#Requires -Version 5.1
+﻿#Requires -Version 5.1
 <#
-  Télécharge les visages manquants depuis static.souff.fr et les enregistre dans Assets/faces
-  (noms: {Classe}_H_{n}.png / {Classe}_F_{n}.png, racine uniquement — cohérent avec FacePicker).
+  Télécharge les portraits de personnages sur CETTE machine, pour un usage personnel.
+  Ces images sont des œuvres d'Ankama : elles ne sont ni versionnées ni distribuées avec SquadMaster.
+
+  Destination par défaut : %LOCALAPPDATA%\SquadMaster\faces (lu par l'application, voir Utils/FaceAssets.vb).
+  Noms : {Classe}_H_{n}.png / {Classe}_F_{n}.png, racine uniquement — cohérent avec FacePicker.
+
+  Exemple : .\tools\Sync-FaceAssets.ps1
+            .\tools\Sync-FaceAssets.ps1 -Destination D:\Portraits
 #>
+param(
+    [string]$Destination = (Join-Path (Join-Path $env:LOCALAPPDATA 'SquadMaster') 'faces')
+)
 $ErrorActionPreference = 'Stop'
-# tools\ -> racine projet (SquadMaster.vbproj).
-$root = Split-Path $PSScriptRoot -Parent
-if (-not (Test-Path (Join-Path $root 'SquadMaster.vbproj'))) {
-    throw "Racine projet introuvable depuis $PSScriptRoot (vbproj attendu dans le parent de tools)."
-}
-$facesDir = Join-Path (Join-Path $root 'Assets') 'faces'
+$facesDir = $Destination
 $baseUrl = 'https://static.souff.fr/Picto/UI/cosmetics/2x'
 New-Item -ItemType Directory -Force -Path $facesDir | Out-Null
 

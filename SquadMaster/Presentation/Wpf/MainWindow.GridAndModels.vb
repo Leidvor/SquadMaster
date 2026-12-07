@@ -255,10 +255,10 @@ Partial Public Class MainWindow
 
         Public ReadOnly Property FaceIconFullPath As String
             Get
-                Dim baseDir = System.AppContext.BaseDirectory
-                Dim candidate = System.IO.Path.Combine(baseDir, "Assets", "faces", FaceIcon)
-                If File.Exists(candidate) Then Return candidate
-                Return System.IO.Path.Combine(baseDir, "Assets", "faces", DefaultFaceIcon)
+                ' Nothing si aucun portrait n'est installé localement : l'image reste vide.
+                Dim candidate = FaceAssets.ResolveFacePath(FaceIcon)
+                If candidate IsNot Nothing Then Return candidate
+                Return FaceAssets.ResolveFacePath(DefaultFaceIcon)
             End Get
         End Property
 

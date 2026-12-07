@@ -22,8 +22,9 @@ Partial Public Class MainWindow
         If _faceIconsAll.Count > 0 Then Return
 
         _faceIconsAll.Clear()
-        Dim facesDir = Path.Combine(AppContext.BaseDirectory, "Assets", "faces")
-        If Not Directory.Exists(facesDir) Then Return
+        ' Portraits facultatifs : absents par défaut (voir Utils/FaceAssets.vb).
+        Dim facesDir = FaceAssets.GetFacesDirectory()
+        If facesDir Is Nothing Then Return
 
         Dim dedup As New Dictionary(Of String, FaceIconOption)(StringComparer.OrdinalIgnoreCase)
         For Each file In Directory.EnumerateFiles(facesDir, "*.png", SearchOption.TopDirectoryOnly)
@@ -154,7 +155,7 @@ Partial Public Class MainWindow
             FirstOrDefault()
         If fallback IsNot Nothing Then Return fallback.FullPath
 
-        Return Path.Combine(AppContext.BaseDirectory, "Assets", "faces", DefaultFaceIcon)
+        Return FaceAssets.ResolveFacePath(DefaultFaceIcon)
     End Function
 
     Private Shared Function CreateImageSourceFromPath(path As String) As ImageSource

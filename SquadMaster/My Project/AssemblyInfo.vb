@@ -9,10 +9,10 @@ Imports System.Runtime.InteropServices
 ' Vérifiez les valeurs des attributs de l'assembly
 
 <Assembly: AssemblyTitle("SquadMaster")>
-<Assembly: AssemblyDescription("Outil Windows open source pour le multicompte Dofus Unity — gestion des fenêtres, raccourcis globaux et invitations de groupe.")>
+<Assembly: AssemblyDescription("Outil Windows libre (GPL-3.0) pour le multicompte Dofus Unity — gestion des fenêtres, raccourcis globaux et invitations de groupe.")>
 <Assembly: AssemblyCompany("Appsgard")>
 <Assembly: AssemblyProduct("SquadMaster")>
-<Assembly: AssemblyCopyright("Copyright © 2026")>
+<Assembly: AssemblyCopyright("Copyright © 2025-2026 Lucas Gourmelon (Leidvor) — GPL-3.0")>
 <Assembly: AssemblyTrademark("")>
 
 <Assembly: ComVisible(False)>
