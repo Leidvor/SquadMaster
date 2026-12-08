@@ -18,13 +18,15 @@ Partial Public Class MainWindow
     ''' la détection si la fenêtre était masquée ou réduite (de nouveaux clients ont pu s'ouvrir entre-temps).
     ''' </summary>
     Private Sub OpenGui()
-        Dim wasHiddenOrMinimized = (Not IsVisible) OrElse WindowState = WindowState.Minimized
+        ' Rafraîchir sauf si la fenêtre est déjà visible, non minimisée et active (rien n'a pu changer à l'écran).
+        Dim alreadyActive = IsVisible AndAlso WindowState <> WindowState.Minimized AndAlso IsActive
         If Not IsVisible Then Show()
         Topmost = True
         Dim hwnd = New WindowInteropHelper(Me).Handle
         If hwnd <> IntPtr.Zero Then Foreground.ShowAndActivate(hwnd)
         Activate()
-        If wasHiddenOrMinimized AndAlso _preferencesReady Then RefreshAll()
+        Log.Info("OpenGui — alreadyActive=" & alreadyActive.ToString() & " ready=" & _preferencesReady.ToString())
+        If Not alreadyActive AndAlso _preferencesReady Then RefreshAll()
     End Sub
 
     Private Shared Function SpeedLabels() As Object()
