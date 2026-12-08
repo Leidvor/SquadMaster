@@ -8,13 +8,23 @@ Imports System.Linq
 Imports System.Reflection
 Imports System.Windows
 Imports System.Windows.Controls
+Imports System.Windows.Interop
 
 Partial Public Class MainWindow
 
+    ''' <summary>
+    ''' Réaffiche la fenêtre (zone de notification, hotkey, 2e instance / clic barre des tâches).
+    ''' Restaure si minimisée (Show() seul ne le fait pas), force le premier plan, puis rafraîchit
+    ''' la détection si la fenêtre était masquée ou réduite (de nouveaux clients ont pu s'ouvrir entre-temps).
+    ''' </summary>
     Private Sub OpenGui()
-        Show()
-        Activate()
+        Dim wasHiddenOrMinimized = (Not IsVisible) OrElse WindowState = WindowState.Minimized
+        If Not IsVisible Then Show()
         Topmost = True
+        Dim hwnd = New WindowInteropHelper(Me).Handle
+        If hwnd <> IntPtr.Zero Then Foreground.ShowAndActivate(hwnd)
+        Activate()
+        If wasHiddenOrMinimized AndAlso _preferencesReady Then RefreshAll()
     End Sub
 
     Private Shared Function SpeedLabels() As Object()
