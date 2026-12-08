@@ -25,10 +25,10 @@ Public Module FaceAssets
 
     ''' <summary> Premier dossier contenant au moins un PNG, sinon Nothing. </summary>
     Public Function GetFacesDirectory() As String
-        For Each dir In {UserFacesDirectory, LocalFacesDirectory}
+        For Each folder In {UserFacesDirectory, LocalFacesDirectory}
             Try
-                If Directory.Exists(dir) AndAlso Directory.EnumerateFiles(dir, "*.png", SearchOption.TopDirectoryOnly).Any() Then
-                    Return dir
+                If Directory.Exists(folder) AndAlso Directory.EnumerateFiles(folder, "*.png", SearchOption.TopDirectoryOnly).Any() Then
+                    Return folder
                 End If
             Catch ex As Exception
                 ' Dossier illisible : on passe au suivant.
@@ -40,8 +40,8 @@ Public Module FaceAssets
     ''' <summary> Chemin complet d'un portrait s'il existe localement, sinon Nothing (aucune image affichée). </summary>
     Public Function ResolveFacePath(fileName As String) As String
         If String.IsNullOrWhiteSpace(fileName) Then Return Nothing
-        For Each dir In {UserFacesDirectory, LocalFacesDirectory}
-            Dim candidate = Path.Combine(dir, fileName)
+        For Each folder In {UserFacesDirectory, LocalFacesDirectory}
+            Dim candidate = Path.Combine(folder, fileName)
             If File.Exists(candidate) Then Return candidate
         Next
         Return Nothing
