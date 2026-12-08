@@ -9,9 +9,9 @@ Imports System.Linq
 
 ''' <summary>
 ''' Emplacement des portraits de personnages.
-''' Les portraits sont des œuvres d'Ankama : ils ne sont ni versionnés ni distribués avec SquadMaster.
-''' Chaque utilisateur peut les récupérer sur sa propre machine (tools/Sync-FaceAssets.ps1),
-''' dans %LOCALAPPDATA%\SquadMaster\faces. Sans portraits, l'interface affiche des emplacements vides.
+''' Les portraits sont des visuels © Ankama Games, exclus de la licence GPL (THIRD-PARTY-NOTICES.md).
+''' Ordre de recherche : %LOCALAPPDATA%\SquadMaster\faces, puis Assets/faces à côté de l'exécutable.
+''' Sans portraits (par exemple s'ils doivent être retirés), l'interface affiche des emplacements vides.
 ''' </summary>
 Public Module FaceAssets
 
@@ -19,7 +19,7 @@ Public Module FaceAssets
     Public ReadOnly UserFacesDirectory As String =
         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "SquadMaster", "faces")
 
-    ''' <summary> Dossier local de développement, à côté de l'exécutable (jamais publié). </summary>
+    ''' <summary> Portraits fournis avec l'application, à côté de l'exécutable. </summary>
     Public ReadOnly LocalFacesDirectory As String =
         Path.Combine(AppContext.BaseDirectory, "Assets", "faces")
 

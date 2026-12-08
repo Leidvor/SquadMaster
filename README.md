@@ -240,23 +240,21 @@ Un bouton permet d’**ouvrir le dossier des logs**. Le **paquet support** agrè
 | `SquadMaster/Infrastructure/` | INI, interop Win32. |
 | `SquadMaster/Presentation/Wpf/` | UI principale (XAML + `MainWindow` partiels). |
 | `SquadMaster/Presentation/WinForms/` | UI secondaire / héritage. |
-| `SquadMaster/Assets/` | Icônes et logo Discord (les portraits ne sont pas versionnés). |
+| `SquadMaster/Assets/` | Icônes, Discord, portraits `faces/` (visuels © Ankama Games, hors licence GPL). |
 | `SquadMaster/tools/` | Scripts (ex. `Sync-FaceAssets.ps1`). |
 | `SquadMaster/Docs/` | Architecture, matrice de non-régression. |
 
 Plus de détail : [Architecture](SquadMaster/Docs/Architecture.md) · [Non-régression](SquadMaster/Docs/NonRegressionMatrix.md).
 
-### Portraits des personnages (facultatifs)
+### Portraits des personnages
 
-Les portraits de classes sont des œuvres d’**Ankama**. Ils ne sont **ni versionnés ni distribués** avec SquadMaster : sans eux, l’application fonctionne normalement et affiche des emplacements vides.
+Les portraits de classes de `SquadMaster/Assets/faces/` sont des **visuels propriété d’Ankama Games**. Ils ne sont **pas couverts par la licence GPL** de ce dépôt et ne peuvent pas être réutilisés à ce titre.
 
-Pour les afficher sur votre propre machine, depuis le dossier `SquadMaster` :
+Pour compléter les PNG manquants, depuis le dossier `SquadMaster` :
 
 ```powershell
 .\tools\Sync-FaceAssets.ps1
 ```
-
-Le script les télécharge dans `%LOCALAPPDATA%\SquadMaster\faces`, où l’application les lit. Ils restent sur votre poste, pour un usage personnel.
 
 ---
 
@@ -266,7 +264,7 @@ SquadMaster est distribué sous licence **GNU GPL v3.0** : vous pouvez l’utili
 
 Copyright © 2025-2026 Lucas Gourmelon (Leidvor).
 
-Composants tiers et marques : voir [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). **Dofus** est une marque d’**Ankama**. SquadMaster est un projet indépendant, ni affilié à Ankama ni approuvé par elle.
+Composants tiers et marques : voir [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). **Dofus** est une marque d’**Ankama**. Les portraits de personnages sont des visuels propriété d’Ankama Games, exclus de la licence GPL. SquadMaster est un projet indépendant, ni affilié à Ankama ni approuvé par elle.
 
 ---
 

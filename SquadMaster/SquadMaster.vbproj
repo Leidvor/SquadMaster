@@ -19,7 +19,7 @@
     <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
     <NoWarn>$(NoWarn);CA1416</NoWarn>
     <DefaultItemExcludes>$(DefaultItemExcludes);artifacts\**</DefaultItemExcludes>
-    <!-- Avec PublishSingleFile : embarque Content (.ico) dans l'exe ; extrait au runtime (BaseDirectory = dossier d'extraction). -->
+    <!-- Avec PublishSingleFile : embarque Content (Assets/faces, .ico) dans l'exe ; extrait au runtime (BaseDirectory = dossier d'extraction). -->
     <IncludeAllContentForSelfExtract>true</IncludeAllContentForSelfExtract>
   </PropertyGroup>
 
@@ -37,9 +37,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <!-- Portraits Ankama : jamais embarqués ni publiés (voir Utils/FaceAssets.vb et THIRD-PARTY-NOTICES.md). -->
-    <None Remove="Assets\faces\**" />
-    <Content Remove="Assets\faces\**" />
+    <!-- Portraits de personnages : visuels © Ankama Games, exclus de la licence GPL (voir THIRD-PARTY-NOTICES.md). -->
+    <Content Include="Assets\faces\**\*.png" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>

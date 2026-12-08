@@ -14,7 +14,7 @@ SquadMaster est distribué sous licence GNU GPL v3.0 (voir `LICENSE`). Les élé
 
 - **Dofus** et **Dofus Unity** sont des marques d'Ankama. Elles sont citées uniquement pour indiquer avec quel jeu SquadMaster fonctionne.
 - SquadMaster est un projet indépendant. Il n'est **ni affilié à Ankama, ni approuvé, ni soutenu par elle**.
-- Les **portraits de personnages** sont des œuvres d'Ankama. Ils ne font **pas** partie de ce dépôt ni des versions publiées, et ne sont pas couverts par la licence GPL. Le script facultatif `SquadMaster/tools/Sync-FaceAssets.ps1` permet à chaque utilisateur de les récupérer sur sa propre machine, pour un usage personnel.
+- Les **portraits de personnages** (`SquadMaster/Assets/faces/`, également inclus dans l'exécutable) sont des **visuels propriété d'Ankama Games**. Ils sont fournis uniquement pour illustrer les personnages dans SquadMaster, ne sont **pas couverts par la licence GPL** de ce dépôt et ne peuvent pas être réutilisés à ce titre. Ankama Games peut en demander le retrait à tout moment ; SquadMaster fonctionne sans eux.
 
 ## Logos
 
