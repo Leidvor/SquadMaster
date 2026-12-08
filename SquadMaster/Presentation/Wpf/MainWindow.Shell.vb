@@ -23,7 +23,7 @@ Partial Public Class MainWindow
         If Not IsVisible Then Show()
         Topmost = True
         Dim hwnd = New WindowInteropHelper(Me).Handle
-        If hwnd <> IntPtr.Zero Then Foreground.ShowAndActivate(hwnd)
+        If hwnd <> IntPtr.Zero Then Global.SquadMaster.Foreground.ShowAndActivate(hwnd)
         Activate()
         Log.Info("OpenGui — alreadyActive=" & alreadyActive.ToString() & " ready=" & _preferencesReady.ToString())
         If Not alreadyActive AndAlso _preferencesReady Then RefreshAll()
