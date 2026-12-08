@@ -5,6 +5,7 @@ Option Infer On
 
 Imports System.Collections.Generic
 Imports System.ComponentModel
+Imports System.Diagnostics
 Imports System.Globalization
 Imports System.Linq
 Imports System.Threading.Tasks
@@ -253,6 +254,9 @@ Partial Public Class MainWindow
             Topmost = False
             Try
                 Log.Info(actionLabel & " started — main=" & main.Name & " targets=" & String.Join(", ", targets.Select(Function(t) t.Name)))
+                Log.Info(actionLabel & " vitesse — profil='" & _s.SpeedInvites & "' facteur=x" & AppState.ParseSpeedFactor(_s.SpeedInvites).ToString("0.00", CultureInfo.InvariantCulture) &
+                         " (pause de base 280 ms -> " & AppState.ApplySpeed(280, _s.SpeedInvites).ToString(CultureInfo.InvariantCulture) & " ms)")
+                Dim swTotal = Stopwatch.StartNew()
                 Dim squadHwnd = New WindowInteropHelper(Me).Handle
                 Await Dispatcher.InvokeAsync(New Action(Sub()
                                                         End Sub), DispatcherPriority.ApplicationIdle)
@@ -262,6 +266,7 @@ Partial Public Class MainWindow
                 SendOps.SendChatOpenToGame(main.Hwnd, _s.ChatSendable)
                 Await SendOps.DelayAsync(380, _s.SpeedInvites)
                 For Each t In targets
+                    Dim swTarget = Stopwatch.StartNew()
                     Await SendOps.DelayAsync(280, _s.SpeedInvites)
                     ' Réactiver le chef avant chaque /invite : après plusieurs commandes le focus peut quitter le client Unity
                     ' (toast, autre fenêtre) et le dernier collage part alors au mauvais endroit.
@@ -271,7 +276,9 @@ Partial Public Class MainWindow
                     Await SendOps.DelayAsync(200, _s.SpeedInvites)
                     WF.SendKeys.SendWait("{ENTER}")
                     Await SendOps.DelayAsync(320, _s.SpeedInvites)
+                    Log.Info(actionLabel & " — " & t.Name & " traité en " & swTarget.ElapsedMilliseconds.ToString(CultureInfo.InvariantCulture) & " ms")
                 Next
+                Log.Info(actionLabel & " — total " & swTotal.ElapsedMilliseconds.ToString(CultureInfo.InvariantCulture) & " ms")
                 If squadHwnd <> IntPtr.Zero Then
                     Await SendOps.DelayAsync(280, _s.SpeedInvites)
                     WindowService.BringToFront(squadHwnd)
