@@ -16,11 +16,21 @@ Friend Module Foreground
     Public Function ShowAndActivate(targetHandle As IntPtr) As Boolean
         If targetHandle = IntPtr.Zero Then Return False
 
-        If Native.IsIconic(targetHandle) Then
-            Native.ShowWindow(targetHandle, Native.SW_RESTORE)
-        Else
-            Native.ShowWindow(targetHandle, Native.SW_SHOW)
+        ' Pas de ShowWindow si la fenêtre n'est pas minimisée : un client Unity en plein écran
+        ' interprète un SW_SHOW/SW_RESTORE comme un changement de taille et repasse en mode fenêtré.
+        ' Minimisée : activation façon Alt+Tab (SwitchToThisWindow) pour que le client ré-applique son plein écran ;
+        ' ShowWindow(SW_RESTORE) reste un filet de sécurité si la fenêtre est toujours réduite.
+        Dim wasIconic = Native.IsIconic(targetHandle)
+        If wasIconic Then
+            Native.SwitchToThisWindow(targetHandle, True)
+            Dim waited = 0
+            While Native.IsIconic(targetHandle) AndAlso waited < 200
+                System.Threading.Thread.Sleep(10)
+                waited += 10
+            End While
+            If Native.IsIconic(targetHandle) Then Native.ShowWindow(targetHandle, Native.SW_RESTORE)
         End If
+        Log.Info("ShowAndActivate hwnd=0x" & targetHandle.ToInt64().ToString("X") & " wasIconic=" & wasIconic.ToString())
 
         Dim dummyPid As UInteger = 0UI
         Dim targetThread As UInteger = Native.GetWindowThreadProcessId(targetHandle, dummyPid)

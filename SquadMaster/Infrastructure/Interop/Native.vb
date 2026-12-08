@@ -84,6 +84,11 @@ Friend Module Native
     Public Function IsIconic(hWnd As IntPtr) As Boolean
     End Function
 
+    ''' <summary> Active une fenêtre comme Alt+Tab (restaure si minimisée, sans forcer une taille fenêtrée). </summary>
+    <DllImport("user32.dll")>
+    Public Sub SwitchToThisWindow(hWnd As IntPtr, fAltTab As Boolean)
+    End Sub
+
     <DllImport("user32.dll")>
     Public Function AttachThreadInput(idAttach As UInteger, idAttachTo As UInteger, fAttach As Boolean) As Boolean
     End Function
