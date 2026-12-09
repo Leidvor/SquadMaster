@@ -10,7 +10,7 @@ if (-not (Test-Path (Join-Path $root 'SquadMaster.vbproj'))) {
     throw "Racine projet introuvable depuis $PSScriptRoot (vbproj attendu dans le parent de tools)."
 }
 $facesDir = Join-Path (Join-Path $root 'Assets') 'faces'
-$baseUrl = 'https://static.souff.fr/Picto/UI/cosmetics/2x'
+$baseUrl = 'https://static.souff.fr/StreamingAssets/Content/Picto/UI/cosmetics/2x'
 New-Item -ItemType Directory -Force -Path $facesDir | Out-Null
 
 # breedId -> nom affichage (même logique que la grille HTML).
@@ -35,6 +35,7 @@ $breeds = @(
     @{ Id = 17; Name = "Huppermage" }
     @{ Id = 18; Name = "Ouginak" }
     @{ Id = 20; Name = "Forgelance" }
+    @{ Id = 21; Name = "Bellaphone" }
 )
 
 function Test-RemoteOk([string]$Url) {
