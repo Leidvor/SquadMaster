@@ -362,7 +362,9 @@ Partial Public Class MainWindow
     End Function
 
     Private Sub ActivateByName(name As String)
-        If IsVisible Then Return
+        ' Les raccourcis restent actifs même quand SquadMaster est au premier plan ;
+        ' seule la saisie d'un nouveau raccourci les suspend (sinon la touche pressée activerait un client).
+        If _hotkeyCaptureActive Then Return
         Dim a = _s.Accounts.FirstOrDefault(Function(x) x.Name.Equals(name, StringComparison.OrdinalIgnoreCase))
         If a Is Nothing Then Return
         WindowService.BringToFront(a.Hwnd)
