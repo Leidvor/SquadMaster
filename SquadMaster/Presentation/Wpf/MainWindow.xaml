@@ -2009,6 +2009,20 @@
                                                     <TextBlock Text="Confirmer avant action sensible" VerticalAlignment="Center" Margin="14,0,0,0" />
                                                 </StackPanel>
                                             </StackPanel>
+                                            <StackPanel Margin="0,0,0,16">
+                                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                    <ToggleButton x:Name="TgBackgroundThrottle"
+                                                                  Style="{StaticResource ToggleChipStyle}"
+                                                                  IsChecked="False"
+                                                                  Checked="PreferencesToggle_Changed"
+                                                                  Unchecked="PreferencesToggle_Changed" />
+                                                    <TextBlock Text="Alléger les clients Dofus en arrière-plan" VerticalAlignment="Center" Margin="14,0,0,0" />
+                                                </StackPanel>
+                                                <TextBlock Text="Priorité système sous la normale + mode économie Windows pour les fenêtres non actives, uniquement quand un client Dofus est au premier plan. Réglage Windows seul : rien n'est envoyé ni modifié dans le jeu. Désactivé par défaut."
+                                                           Foreground="{StaticResource SubtleBrush}"
+                                                           TextWrapping="Wrap"
+                                                           Margin="0,6,0,0" />
+                                            </StackPanel>
                                         </StackPanel>
                                     </Grid>
 

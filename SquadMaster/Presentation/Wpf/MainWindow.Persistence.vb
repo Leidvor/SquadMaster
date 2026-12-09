@@ -77,6 +77,7 @@ Partial Public Class MainWindow
         If String.IsNullOrWhiteSpace(confirmSensitiveRaw) Then
             Ini.Write("GLOBAL", "pref_confirm_sensitive_actions", "1")
         End If
+        _s.BackgroundThrottleEnabled = ParseIniBool(Ini.Read("GLOBAL", "pref_bg_throttle", "0"), False)
 
         CbSpeedInv.SelectedItem = _s.SpeedInvites
         CbSpeedInvBottom.SelectedItem = _s.SpeedInvites
@@ -106,6 +107,7 @@ Partial Public Class MainWindow
         Ini.Write("GLOBAL", "pref_start_with_windows", If(_s.StartWithWindows, "1", "0"))
         Ini.Write("GLOBAL", "pref_notifications", If(_s.NotificationsEnabled, "1", "0"))
         Ini.Write("GLOBAL", "pref_confirm_sensitive_actions", If(_s.ConfirmSensitiveActions, "1", "0"))
+        Ini.Write("GLOBAL", "pref_bg_throttle", If(_s.BackgroundThrottleEnabled, "1", "0"))
     End Sub
 
     Private Sub ApplyPreferencesUi()
@@ -114,6 +116,7 @@ Partial Public Class MainWindow
             If TgStartWithWindows IsNot Nothing Then TgStartWithWindows.IsChecked = _s.StartWithWindows
             If TgNotifications IsNot Nothing Then TgNotifications.IsChecked = _s.NotificationsEnabled
             If TgConfirmSensitiveAction IsNot Nothing Then TgConfirmSensitiveAction.IsChecked = _s.ConfirmSensitiveActions
+            If TgBackgroundThrottle IsNot Nothing Then TgBackgroundThrottle.IsChecked = _s.BackgroundThrottleEnabled
         Finally
             _applyingPreferencesUi = False
         End Try
@@ -128,9 +131,12 @@ Partial Public Class MainWindow
         _s.StartWithWindows = (TgStartWithWindows IsNot Nothing AndAlso TgStartWithWindows.IsChecked.GetValueOrDefault(False))
         _s.NotificationsEnabled = (TgNotifications IsNot Nothing AndAlso TgNotifications.IsChecked.GetValueOrDefault(False))
         _s.ConfirmSensitiveActions = (TgConfirmSensitiveAction IsNot Nothing AndAlso TgConfirmSensitiveAction.IsChecked.GetValueOrDefault(False))
+        _s.BackgroundThrottleEnabled = (TgBackgroundThrottle IsNot Nothing AndAlso TgBackgroundThrottle.IsChecked.GetValueOrDefault(False))
+        If Not _s.BackgroundThrottleEnabled Then BackgroundPriority.RestoreAll()
         Log.Info("Preferences toggle changed — startWithWindows=" & _s.StartWithWindows.ToString() &
                  " notifications=" & _s.NotificationsEnabled.ToString() &
-                 " confirmSensitive=" & _s.ConfirmSensitiveActions.ToString())
+                 " confirmSensitive=" & _s.ConfirmSensitiveActions.ToString() &
+                 " bgThrottle=" & _s.BackgroundThrottleEnabled.ToString())
 
         If previousStartWithWindows <> _s.StartWithWindows Then
             If Not ConfirmSensitiveAction("Démarrage Windows", "Modifier le démarrage automatique impacte l'ouverture de session Windows. Continuer ?") Then

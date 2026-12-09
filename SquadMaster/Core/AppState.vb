@@ -125,6 +125,9 @@ Public NotInheritable Class AppState
     ''' <summary>Demande une confirmation avant les actions potentiellement risquées (ex: envoi groupé).</summary>
     Public Property ConfirmSensitiveActions As Boolean = True
 
+    ''' <summary>Alléger les clients Dofus en arrière-plan (priorité sous la normale + mode économie Windows). Désactivé par défaut.</summary>
+    Public Property BackgroundThrottleEnabled As Boolean = False
+
 
     ' ========= Utilitaires =========
 

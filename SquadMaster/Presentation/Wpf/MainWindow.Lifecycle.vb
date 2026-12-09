@@ -35,6 +35,7 @@ Partial Public Class MainWindow
         ImportDofusBindings(overwriteExisting:=False, updateStatus:=False)
         RefreshAll()
         _preferencesReady = True
+        StartBackgroundPriorityTimer()
         Log.Info("MainWindow init completed")
     End Sub
 
@@ -58,6 +59,7 @@ Partial Public Class MainWindow
         End If
         PersistAllAccounts()
         SaveWindowBounds()
+        BackgroundPriority.RestoreAll()
         If _hk IsNot Nothing Then _hk.Clear()
         DisposeNotifyIcon()
         Log.Info("MainWindow closing finalized")
