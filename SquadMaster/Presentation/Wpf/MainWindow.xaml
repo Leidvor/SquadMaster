@@ -2018,7 +2018,7 @@
                                                                   Unchecked="PreferencesToggle_Changed" />
                                                     <TextBlock Text="Alléger les clients Dofus en arrière-plan" VerticalAlignment="Center" Margin="14,0,0,0" />
                                                 </StackPanel>
-                                                <TextBlock Text="Priorité système sous la normale + mode économie Windows pour les fenêtres non actives, uniquement quand un client Dofus est au premier plan. Réglage Windows seul : rien n'est envoyé ni modifié dans le jeu. Désactivé par défaut."
+                                                <TextBlock Text="Priorité système sous la normale + mode économie Windows pour les clients qui ne sont pas devant (le client actif, ou celui resté visible sur un autre écran, garde la priorité normale). Réglage Windows seul : rien n'est envoyé ni modifié dans le jeu. Désactivé par défaut."
                                                            Foreground="{StaticResource SubtleBrush}"
                                                            TextWrapping="Wrap"
                                                            Margin="0,6,0,0" />

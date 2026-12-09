@@ -9,9 +9,11 @@ Imports System.Linq
 Imports System.Runtime.InteropServices
 
 ''' <summary>
-''' Réduit la charge des clients Dofus en arrière-plan : priorité « sous la normale » + mode économie Windows (EcoQoS).
+''' Allège les clients Dofus qui ne sont pas visibles au premier plan : priorité « sous la normale » + mode économie Windows (EcoQoS).
+''' Un client est « actif » (priorité normale) s'il a le focus Windows, ou s'il est visible et au-dessus de tout le reste
+''' à l'endroit de son centre (cas d'un client resté devant sur un autre écran quand on clique ailleurs).
+''' Tous les autres sont allégés, y compris quand aucun client n'est actif (navigateur plein écran, etc.).
 ''' Réglages Windows uniquement : aucune lecture de mémoire, aucune injection, rien n'est envoyé au jeu.
-''' Seulement quand un client Dofus est au premier plan ; sinon (navigateur, SquadMaster…), tout est remis à la normale.
 ''' </summary>
 Friend Module BackgroundPriority
 
@@ -45,23 +47,74 @@ Friend Module BackgroundPriority
             Return
         End If
 
-        Dim hwnds = clientHandles.Where(Function(h) h <> IntPtr.Zero).ToList()
-        Dim fg = Native.GetForegroundWindow()
-        If hwnds.Count = 0 OrElse Not hwnds.Contains(fg) Then
+        Dim hwnds = clientHandles.Where(Function(h) h <> IntPtr.Zero).Distinct().ToList()
+        If hwnds.Count = 0 Then
             RestoreAll()
             Return
         End If
 
+        Dim fg = Native.GetForegroundWindow()
         For Each h In hwnds
             Dim pid = GetPid(h)
             If pid <= 0 Then Continue For
-            If h = fg Then
+            If h = fg OrElse IsOnTop(h) Then
                 Restore(pid)
             Else
                 Throttle(pid)
             End If
         Next
     End Sub
+
+    <StructLayout(LayoutKind.Sequential)>
+    Private Structure RECT
+        Public Left As Integer
+        Public Top As Integer
+        Public Right As Integer
+        Public Bottom As Integer
+    End Structure
+
+    <StructLayout(LayoutKind.Sequential)>
+    Private Structure POINT
+        Public X As Integer
+        Public Y As Integer
+    End Structure
+
+    Private Const GA_ROOT As UInteger = 2UI
+
+    <DllImport("user32.dll")>
+    Private Function IsWindowVisible(hWnd As IntPtr) As Boolean
+    End Function
+
+    <DllImport("user32.dll")>
+    Private Function GetWindowRect(hWnd As IntPtr, ByRef lpRect As RECT) As Boolean
+    End Function
+
+    <DllImport("user32.dll")>
+    Private Function WindowFromPoint(pt As POINT) As IntPtr
+    End Function
+
+    <DllImport("user32.dll")>
+    Private Function GetAncestor(hWnd As IntPtr, gaFlags As UInteger) As IntPtr
+    End Function
+
+    ''' <summary>
+    ''' Vrai si la fenêtre est visible (non minimisée) et si la fenêtre située au centre de son rectangle est elle-même :
+    ''' elle est donc « devant » sur son écran, même si le focus est ailleurs (autre moniteur).
+    ''' </summary>
+    Private Function IsOnTop(hwnd As IntPtr) As Boolean
+        Try
+            If Not IsWindowVisible(hwnd) OrElse Native.IsIconic(hwnd) Then Return False
+            Dim r As RECT
+            If Not GetWindowRect(hwnd, r) Then Return False
+            If r.Right <= r.Left OrElse r.Bottom <= r.Top Then Return False
+            Dim pt As New POINT With {.X = (r.Left + r.Right) \ 2, .Y = (r.Top + r.Bottom) \ 2}
+            Dim atPoint = WindowFromPoint(pt)
+            If atPoint = IntPtr.Zero Then Return False
+            Return GetAncestor(atPoint, GA_ROOT) = hwnd
+        Catch
+            Return False
+        End Try
+    End Function
 
     ''' <summary> Remet à la normale tous les processus modifiés (désactivation, fermeture, focus hors jeu). </summary>
     Public Sub RestoreAll()
