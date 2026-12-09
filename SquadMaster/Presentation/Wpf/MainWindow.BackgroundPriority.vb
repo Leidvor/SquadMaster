@@ -37,15 +37,7 @@ Partial Public Class MainWindow
                 If hwnd <> IntPtr.Zero Then
                     Dim pid As UInteger = 0UI
                     Native.GetWindowThreadProcessId(hwnd, pid)
-                    If pid <> 0UI Then
-                        Try
-                            Using proc = Process.GetProcessById(CInt(pid))
-                                bytes = proc.PrivateMemorySize64
-                            End Using
-                        Catch
-                            bytes = 0
-                        End Try
-                    End If
+                    bytes = ProcessMemory.GetPrivateWorkingSet(pid)
                 End If
                 row.SetMemoryBytes(bytes)
             Next

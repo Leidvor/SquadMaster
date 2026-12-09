@@ -381,7 +381,7 @@ Partial Public Class MainWindow
 
         Private _memoryDisplay As String = "—"
 
-        ''' <summary>Mémoire privée du client (« 2,4 Go »), « — » si aucune fenêtre n'est associée.</summary>
+        ''' <summary>Jeu de travail privé du client (RAM réelle, comme le Gestionnaire des tâches) (« 2,4 Go »), « — » si aucune fenêtre n'est associée.</summary>
         Public ReadOnly Property MemoryDisplay As String
             Get
                 Return _memoryDisplay
