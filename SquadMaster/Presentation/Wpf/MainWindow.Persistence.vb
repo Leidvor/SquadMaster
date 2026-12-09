@@ -81,7 +81,7 @@ Partial Public Class MainWindow
         Dim bgLevel As Integer
         If Not Integer.TryParse(Ini.Read("GLOBAL", "pref_bg_level", "0"), bgLevel) Then bgLevel = 0
         _s.BackgroundThrottleLevel = If(bgLevel >= 1, 1, 0)
-        _s.AutoUpdateFaces = ParseIniBool(Ini.Read("GLOBAL", "pref_auto_faces", "0"), False)
+        _s.AutoUpdateFaces = ParseIniBool(Ini.Read("GLOBAL", "pref_auto_faces", "1"), True)
 
         CbSpeedInv.SelectedItem = _s.SpeedInvites
         CbSpeedInvBottom.SelectedItem = _s.SpeedInvites

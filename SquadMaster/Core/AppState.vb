@@ -132,7 +132,7 @@ Public NotInheritable Class AppState
     Public Property BackgroundThrottleLevel As Integer = 0
 
     ''' <summary>Télécharge automatiquement les portraits manquants (une vérification par jour au plus). Désactivé par défaut.</summary>
-    Public Property AutoUpdateFaces As Boolean = False
+    Public Property AutoUpdateFaces As Boolean = True
 
 
     ' ========= Utilitaires =========
