@@ -37,7 +37,7 @@ Friend Module ProcessMemory
     Private Function CloseHandle(h As IntPtr) As Boolean
     End Function
 
-    <DllImport("psapi.dll", EntryPoint:="K32GetProcessMemoryInfo", SetLastError:=True)>
+    <DllImport("kernel32.dll", EntryPoint:="K32GetProcessMemoryInfo", SetLastError:=True)>
     Private Function GetProcessMemoryInfo(h As IntPtr, ByRef counters As PROCESS_MEMORY_COUNTERS_EX2, cb As UInteger) As Boolean
     End Function
 
@@ -56,6 +56,8 @@ Friend Module ProcessMemory
                     Dim v = CLng(c.PrivateWorkingSetSize.ToUInt64())
                     If v > 0 Then Return v
                 End If
+            Catch ex As Exception
+                Log.Warn("ProcessMemory: " & ex.Message)
             Finally
                 CloseHandle(h)
             End Try
