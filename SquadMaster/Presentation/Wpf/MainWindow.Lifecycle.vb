@@ -36,6 +36,7 @@ Partial Public Class MainWindow
         RefreshAll()
         _preferencesReady = True
         StartBackgroundPriorityTimer()
+        StartFaceUpdateIfDue()
         Log.Info("MainWindow init completed")
     End Sub
 

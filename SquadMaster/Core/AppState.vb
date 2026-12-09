@@ -131,6 +131,9 @@ Public NotInheritable Class AppState
     ''' <summary>Niveau d'allègement : 0 = sous la normale (léger), 1 = inactive (fort).</summary>
     Public Property BackgroundThrottleLevel As Integer = 0
 
+    ''' <summary>Télécharge automatiquement les portraits manquants (une vérification par jour au plus). Désactivé par défaut.</summary>
+    Public Property AutoUpdateFaces As Boolean = False
+
 
     ' ========= Utilitaires =========
 

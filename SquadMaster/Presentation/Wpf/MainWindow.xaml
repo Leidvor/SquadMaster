@@ -2032,6 +2032,26 @@
                                                     <ComboBoxItem Content="Fort : priorité inactive + économie (les clients cachés peuvent saccader)" />
                                                 </ComboBox>
                                             </StackPanel>
+                                            <StackPanel Margin="0,0,0,16">
+                                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                    <ToggleButton x:Name="TgAutoUpdateFaces"
+                                                                  Style="{StaticResource ToggleChipStyle}"
+                                                                  IsChecked="False"
+                                                                  Checked="PreferencesToggle_Changed"
+                                                                  Unchecked="PreferencesToggle_Changed" />
+                                                    <TextBlock Text="Mettre à jour les portraits automatiquement" VerticalAlignment="Center" Margin="14,0,0,0" />
+                                                </StackPanel>
+                                                <TextBlock Text="Télécharge les portraits manquants (nouvelles classes comprises) depuis le site source, au plus une fois par jour, dans le dossier utilisateur. Visuels © Ankama Games. Désactivé par défaut."
+                                                           Foreground="{StaticResource SubtleBrush}"
+                                                           TextWrapping="Wrap"
+                                                           Margin="0,6,0,0" />
+                                                <Button Content="Mettre à jour les portraits maintenant"
+                                                        Style="{StaticResource SecondaryButtonStyle}"
+                                                        HorizontalAlignment="Left"
+                                                        MinHeight="30"
+                                                        Margin="0,10,0,0"
+                                                        Click="BtnUpdateFacesNow_Click" />
+                                            </StackPanel>
                                         </StackPanel>
                                     </Grid>
 

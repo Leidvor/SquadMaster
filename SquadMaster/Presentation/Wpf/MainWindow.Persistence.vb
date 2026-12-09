@@ -81,6 +81,7 @@ Partial Public Class MainWindow
         Dim bgLevel As Integer
         If Not Integer.TryParse(Ini.Read("GLOBAL", "pref_bg_level", "0"), bgLevel) Then bgLevel = 0
         _s.BackgroundThrottleLevel = If(bgLevel >= 1, 1, 0)
+        _s.AutoUpdateFaces = ParseIniBool(Ini.Read("GLOBAL", "pref_auto_faces", "0"), False)
 
         CbSpeedInv.SelectedItem = _s.SpeedInvites
         CbSpeedInvBottom.SelectedItem = _s.SpeedInvites
@@ -112,6 +113,7 @@ Partial Public Class MainWindow
         Ini.Write("GLOBAL", "pref_confirm_sensitive_actions", If(_s.ConfirmSensitiveActions, "1", "0"))
         Ini.Write("GLOBAL", "pref_bg_throttle", If(_s.BackgroundThrottleEnabled, "1", "0"))
         Ini.Write("GLOBAL", "pref_bg_level", _s.BackgroundThrottleLevel.ToString())
+        Ini.Write("GLOBAL", "pref_auto_faces", If(_s.AutoUpdateFaces, "1", "0"))
     End Sub
 
     Private Sub ApplyPreferencesUi()
@@ -122,6 +124,7 @@ Partial Public Class MainWindow
             If TgConfirmSensitiveAction IsNot Nothing Then TgConfirmSensitiveAction.IsChecked = _s.ConfirmSensitiveActions
             If TgBackgroundThrottle IsNot Nothing Then TgBackgroundThrottle.IsChecked = _s.BackgroundThrottleEnabled
             If CbBgThrottleLevel IsNot Nothing Then CbBgThrottleLevel.SelectedIndex = _s.BackgroundThrottleLevel
+            If TgAutoUpdateFaces IsNot Nothing Then TgAutoUpdateFaces.IsChecked = _s.AutoUpdateFaces
         Finally
             _applyingPreferencesUi = False
         End Try
@@ -138,6 +141,7 @@ Partial Public Class MainWindow
         _s.ConfirmSensitiveActions = (TgConfirmSensitiveAction IsNot Nothing AndAlso TgConfirmSensitiveAction.IsChecked.GetValueOrDefault(False))
         _s.BackgroundThrottleEnabled = (TgBackgroundThrottle IsNot Nothing AndAlso TgBackgroundThrottle.IsChecked.GetValueOrDefault(False))
         If Not _s.BackgroundThrottleEnabled Then BackgroundPriority.RestoreAll()
+        _s.AutoUpdateFaces = (TgAutoUpdateFaces IsNot Nothing AndAlso TgAutoUpdateFaces.IsChecked.GetValueOrDefault(False))
         Log.Info("Preferences toggle changed — startWithWindows=" & _s.StartWithWindows.ToString() &
                  " notifications=" & _s.NotificationsEnabled.ToString() &
                  " confirmSensitive=" & _s.ConfirmSensitiveActions.ToString() &
