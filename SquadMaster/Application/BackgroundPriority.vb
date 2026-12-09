@@ -45,14 +45,14 @@ Friend Module BackgroundPriority
             Return
         End If
 
-        Dim handles = clientHandles.Where(Function(h) h <> IntPtr.Zero).ToList()
+        Dim hwnds = clientHandles.Where(Function(h) h <> IntPtr.Zero).ToList()
         Dim fg = Native.GetForegroundWindow()
-        If handles.Count = 0 OrElse Not handles.Contains(fg) Then
+        If hwnds.Count = 0 OrElse Not hwnds.Contains(fg) Then
             RestoreAll()
             Return
         End If
 
-        For Each h In handles
+        For Each h In hwnds
             Dim pid = GetPid(h)
             If pid <= 0 Then Continue For
             If h = fg Then
