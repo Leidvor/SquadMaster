@@ -90,9 +90,9 @@ Friend Module FaceUpdater
                     Dim assetId = assetEl.GetString()
                     If String.IsNullOrEmpty(assetId) OrElse Not safeAsset.IsMatch(assetId) Then Continue For
                     If Not safeName.IsMatch(className) Then Continue For
-                    Dim variant = assetId.Substring(assetId.IndexOf("_"c) + 1)
+                    Dim headNum = assetId.Substring(assetId.IndexOf("_"c) + 1)
                     Dim sex = If(genderEl.GetInt32() = 0, "H", "F")
-                    Dim fileName = className & "_" & sex & "_" & variant & ".png"
+                    Dim fileName = className & "_" & sex & "_" & headNum & ".png"
                     If Not have.Contains(fileName) Then todo.Add(New KeyValuePair(Of String, String)(fileName, assetId))
                 Next
             End Using
