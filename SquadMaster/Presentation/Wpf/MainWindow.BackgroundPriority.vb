@@ -3,6 +3,7 @@ Option Strict On
 Option Explicit On
 Option Infer On
 
+Imports System.Diagnostics
 Imports System.Linq
 Imports System.Windows.Controls
 Imports System.Windows.Threading
@@ -10,6 +11,7 @@ Imports System.Windows.Threading
 Partial Public Class MainWindow
 
     Private _bgPriorityTimer As DispatcherTimer
+    Private _memoryTimer As DispatcherTimer
 
     Private Sub StartBackgroundPriorityTimer()
         If _bgPriorityTimer IsNot Nothing Then Return
@@ -19,6 +21,37 @@ Partial Public Class MainWindow
         _bgPriorityTimer = New DispatcherTimer With {.Interval = TimeSpan.FromMilliseconds(150)}
         AddHandler _bgPriorityTimer.Tick, AddressOf BackgroundPriorityTick
         _bgPriorityTimer.Start()
+
+        _memoryTimer = New DispatcherTimer With {.Interval = TimeSpan.FromSeconds(3)}
+        AddHandler _memoryTimer.Tick, AddressOf MemoryTick
+        _memoryTimer.Start()
+        MemoryTick(Nothing, EventArgs.Empty)
+    End Sub
+
+    ''' <summary>Relève la mémoire privée de chaque client affiché (lecture seule, aucun accès au jeu).</summary>
+    Private Sub MemoryTick(sender As Object, e As EventArgs)
+        Try
+            For Each row In _rows
+                Dim bytes As Long = 0
+                Dim hwnd = row.Ref.Hwnd
+                If hwnd <> IntPtr.Zero Then
+                    Dim pid As UInteger = 0UI
+                    Native.GetWindowThreadProcessId(hwnd, pid)
+                    If pid <> 0UI Then
+                        Try
+                            Using proc = Process.GetProcessById(CInt(pid))
+                                bytes = proc.PrivateMemorySize64
+                            End Using
+                        Catch
+                            bytes = 0
+                        End Try
+                    End If
+                End If
+                row.SetMemoryBytes(bytes)
+            Next
+        Catch ex As Exception
+            Log.Warn("MemoryTick: " & ex.Message)
+        End Try
     End Sub
 
     Private Sub BackgroundPriorityTick(sender As Object, e As EventArgs)

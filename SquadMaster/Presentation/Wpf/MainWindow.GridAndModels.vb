@@ -379,6 +379,31 @@ Partial Public Class MainWindow
             End Get
         End Property
 
+        Private _memoryDisplay As String = "—"
+
+        ''' <summary>Mémoire privée du client (« 2,4 Go »), « — » si aucune fenêtre n'est associée.</summary>
+        Public ReadOnly Property MemoryDisplay As String
+            Get
+                Return _memoryDisplay
+            End Get
+        End Property
+
+        Friend Sub SetMemoryBytes(bytes As Long)
+            Dim text As String = "—"
+            If bytes > 0 Then
+                Dim mb As Double = bytes / 1048576.0R
+                If mb >= 1024.0R Then
+                    text = (mb / 1024.0R).ToString("0.0", System.Globalization.CultureInfo.CurrentCulture) & " Go"
+                Else
+                    text = mb.ToString("0", System.Globalization.CultureInfo.CurrentCulture) & " Mo"
+                End If
+            End If
+            If text <> _memoryDisplay Then
+                _memoryDisplay = text
+                RaiseEvent PropertyChanged(Me, New PropertyChangedEventArgs(NameOf(MemoryDisplay)))
+            End If
+        End Sub
+
         Public ReadOnly Property IsPlaceholderWindow As Boolean
             Get
                 Return Not WindowService.IsLikelyCharacterConnected(Ref.Name)

@@ -2629,6 +2629,18 @@
                                 </DataGridTemplateColumn.CellTemplate>
                             </DataGridTemplateColumn>
 
+                            <!-- Mémoire utilisée par le client (relevée toutes les 3 s) -->
+                            <DataGridTextColumn Header="Mémoire" Width="90" IsReadOnly="True"
+                                                Binding="{Binding MemoryDisplay, Mode=OneWay}">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Foreground" Value="#9FB0C7" />
+                                        <Setter Property="VerticalAlignment" Value="Center" />
+                                        <Setter Property="HorizontalAlignment" Value="Center" />
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
                             <!-- Initiative : champ direct (pas de mode édition cellule) -->
                             <DataGridTemplateColumn Header="Initiative" Width="150">
                                 <DataGridTemplateColumn.HeaderStyle>
