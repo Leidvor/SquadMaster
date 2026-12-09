@@ -137,8 +137,8 @@ Friend Module BackgroundPriority
                 Dim original = p.PriorityClass
                 p.PriorityClass = ProcessPriorityClass.BelowNormal
                 _throttled(pid) = original
-                SetEcoQos(p, True)
-                Log.Info("BackgroundPriority: pid=" & pid.ToString() & " -> sous la normale + économie (avant : " & original.ToString() & ")")
+                Dim eco = SetEcoQos(pid, True)
+                Log.Info("BackgroundPriority: pid=" & pid.ToString() & " -> sous la normale (avant : " & original.ToString() & "), mode économie : " & eco)
             End Using
         Catch ex As Exception
             _failedPids.Add(pid)
@@ -153,25 +153,45 @@ Friend Module BackgroundPriority
         Try
             Using p = Process.GetProcessById(pid)
                 p.PriorityClass = original
-                SetEcoQos(p, False)
-                Log.Info("BackgroundPriority: pid=" & pid.ToString() & " restauré (" & original.ToString() & ")")
+                Dim eco = SetEcoQos(pid, False)
+                Log.Info("BackgroundPriority: pid=" & pid.ToString() & " restauré (" & original.ToString() & "), mode économie retiré : " & eco)
             End Using
         Catch ex As Exception
             ' Processus déjà fermé : rien à restaurer.
         End Try
     End Sub
 
-    ''' <summary> Active/retire le mode économie. Échec silencieux : Windows 10 ancien ou droits insuffisants. </summary>
-    Private Sub SetEcoQos(p As Process, enable As Boolean)
+    <DllImport("kernel32.dll", SetLastError:=True)>
+    Private Function OpenProcess(dwDesiredAccess As UInteger, bInheritHandle As Boolean, dwProcessId As UInteger) As IntPtr
+    End Function
+
+    <DllImport("kernel32.dll", SetLastError:=True)>
+    Private Function CloseHandle(hObject As IntPtr) As Boolean
+    End Function
+
+    Private Const PROCESS_SET_INFORMATION As UInteger = &H200UI
+
+    ''' <summary> Active ou retire le mode économie. Retourne "ok" ou la raison de l'échec, journalisée par l'appelant. </summary>
+    Private Function SetEcoQos(pid As Integer, enable As Boolean) As String
         Try
-            Dim state As New PROCESS_POWER_THROTTLING_STATE With {
-                .Version = PROCESS_POWER_THROTTLING_CURRENT_VERSION,
-                .ControlMask = If(enable, PROCESS_POWER_THROTTLING_EXECUTION_SPEED, 0UI),
-                .StateMask = If(enable, PROCESS_POWER_THROTTLING_EXECUTION_SPEED, 0UI)
-            }
-            SetProcessInformation(p.Handle, ProcessPowerThrottling, state, CUInt(Marshal.SizeOf(GetType(PROCESS_POWER_THROTTLING_STATE))))
-        Catch
+            Dim h = OpenProcess(PROCESS_SET_INFORMATION, False, CUInt(pid))
+            If h = IntPtr.Zero Then Return "OpenProcess refusé (erreur Win32 " & Marshal.GetLastWin32Error().ToString() & ")"
+            Try
+                Dim state As New PROCESS_POWER_THROTTLING_STATE With {
+                    .Version = PROCESS_POWER_THROTTLING_CURRENT_VERSION,
+                    .ControlMask = If(enable, PROCESS_POWER_THROTTLING_EXECUTION_SPEED, 0UI),
+                    .StateMask = If(enable, PROCESS_POWER_THROTTLING_EXECUTION_SPEED, 0UI)
+                }
+                If SetProcessInformation(h, ProcessPowerThrottling, state, CUInt(Marshal.SizeOf(GetType(PROCESS_POWER_THROTTLING_STATE)))) Then
+                    Return "ok"
+                End If
+                Return "SetProcessInformation refusé (erreur Win32 " & Marshal.GetLastWin32Error().ToString() & ")"
+            Finally
+                CloseHandle(h)
+            End Try
+        Catch ex As Exception
+            Return "exception : " & ex.Message
         End Try
-    End Sub
+    End Function
 
 End Module
