@@ -23,11 +23,11 @@ Partial Public Class MainWindow
 
         _faceIconsAll.Clear()
         ' Portraits facultatifs : absents par défaut (voir Utils/FaceAssets.vb).
-        Dim facesDir = FaceAssets.GetFacesDirectory()
-        If facesDir Is Nothing Then Return
+        Dim faceFiles = FaceAssets.EnumerateFaceFiles()
+        If faceFiles.Count = 0 Then Return
 
         Dim dedup As New Dictionary(Of String, FaceIconOption)(StringComparer.OrdinalIgnoreCase)
-        For Each file In Directory.EnumerateFiles(facesDir, "*.png", SearchOption.TopDirectoryOnly)
+        For Each file In faceFiles
             Dim fileName = Path.GetFileName(file)
             Dim parsed As FaceIconOption = Nothing
             If TryParseFaceIcon(fileName, file, parsed) Then

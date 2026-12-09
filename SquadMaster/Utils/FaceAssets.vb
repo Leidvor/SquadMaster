@@ -4,6 +4,7 @@ Option Explicit On
 Option Infer On
 
 Imports System
+Imports System.Collections.Generic
 Imports System.IO
 Imports System.Linq
 
@@ -35,6 +36,25 @@ Public Module FaceAssets
             End Try
         Next
         Return Nothing
+    End Function
+
+    ''' <summary>
+    ''' Tous les portraits disponibles : ceux du dossier utilisateur et ceux livrés avec l'application, fusionnés par nom de fichier
+    ''' (le dossier utilisateur est prioritaire). Permet d'ajouter ou de mettre à jour des portraits sans masquer les autres.
+    ''' </summary>
+    Public Function EnumerateFaceFiles() As List(Of String)
+        Dim byName As New Dictionary(Of String, String)(StringComparer.OrdinalIgnoreCase)
+        For Each folder In {LocalFacesDirectory, UserFacesDirectory}
+            Try
+                If Not Directory.Exists(folder) Then Continue For
+                For Each file In Directory.EnumerateFiles(folder, "*.png", SearchOption.TopDirectoryOnly)
+                    byName(Path.GetFileName(file)) = file
+                Next
+            Catch
+                ' Dossier illisible : on ignore.
+            End Try
+        Next
+        Return byName.Values.ToList()
     End Function
 
     ''' <summary> Chemin complet d'un portrait s'il existe localement, sinon Nothing (aucune image affichée). </summary>
