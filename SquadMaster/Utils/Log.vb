@@ -60,7 +60,17 @@ Public Module Log
 
         SyncLock _sync
             RotateIfNeeded()
-            File.AppendAllText(_logPath, line.ToString() & Environment.NewLine, Encoding.UTF8)
+            Dim text = line.ToString() & Environment.NewLine
+            For attempt = 1 To 3
+                Try
+                    File.AppendAllText(_logPath, text, Encoding.UTF8)
+                    Exit For
+                Catch ioEx As IOException
+                    ' Fichier momentanément utilisé (autre instance) : on réessaie, puis on abandonne sans planter l'application.
+                    If attempt = 3 Then Exit For
+                    System.Threading.Thread.Sleep(20)
+                End Try
+            Next
         End SyncLock
 
         System.Diagnostics.Debug.WriteLine(line.ToString())

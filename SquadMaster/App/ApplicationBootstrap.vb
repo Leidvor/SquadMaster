@@ -68,6 +68,7 @@ Friend Module ApplicationBootstrap
                 _singleInstanceMutex.ReleaseMutex()
                 _singleInstanceMutex.Dispose()
             End If
+            BackgroundPriority.RestoreAll()
             Log.Info("=== SquadMaster exiting ===")
         End Try
     End Sub

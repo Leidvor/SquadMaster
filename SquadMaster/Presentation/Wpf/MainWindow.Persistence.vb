@@ -78,6 +78,9 @@ Partial Public Class MainWindow
             Ini.Write("GLOBAL", "pref_confirm_sensitive_actions", "1")
         End If
         _s.BackgroundThrottleEnabled = ParseIniBool(Ini.Read("GLOBAL", "pref_bg_throttle", "0"), False)
+        Dim bgLevel As Integer
+        If Not Integer.TryParse(Ini.Read("GLOBAL", "pref_bg_level", "0"), bgLevel) Then bgLevel = 0
+        _s.BackgroundThrottleLevel = If(bgLevel >= 1, 1, 0)
 
         CbSpeedInv.SelectedItem = _s.SpeedInvites
         CbSpeedInvBottom.SelectedItem = _s.SpeedInvites
@@ -108,6 +111,7 @@ Partial Public Class MainWindow
         Ini.Write("GLOBAL", "pref_notifications", If(_s.NotificationsEnabled, "1", "0"))
         Ini.Write("GLOBAL", "pref_confirm_sensitive_actions", If(_s.ConfirmSensitiveActions, "1", "0"))
         Ini.Write("GLOBAL", "pref_bg_throttle", If(_s.BackgroundThrottleEnabled, "1", "0"))
+        Ini.Write("GLOBAL", "pref_bg_level", _s.BackgroundThrottleLevel.ToString())
     End Sub
 
     Private Sub ApplyPreferencesUi()
@@ -117,6 +121,7 @@ Partial Public Class MainWindow
             If TgNotifications IsNot Nothing Then TgNotifications.IsChecked = _s.NotificationsEnabled
             If TgConfirmSensitiveAction IsNot Nothing Then TgConfirmSensitiveAction.IsChecked = _s.ConfirmSensitiveActions
             If TgBackgroundThrottle IsNot Nothing Then TgBackgroundThrottle.IsChecked = _s.BackgroundThrottleEnabled
+            If CbBgThrottleLevel IsNot Nothing Then CbBgThrottleLevel.SelectedIndex = _s.BackgroundThrottleLevel
         Finally
             _applyingPreferencesUi = False
         End Try

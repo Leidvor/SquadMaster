@@ -128,6 +128,9 @@ Public NotInheritable Class AppState
     ''' <summary>Alléger les clients Dofus en arrière-plan (priorité sous la normale + mode économie Windows). Désactivé par défaut.</summary>
     Public Property BackgroundThrottleEnabled As Boolean = False
 
+    ''' <summary>Niveau d'allègement : 0 = sous la normale (léger), 1 = inactive (fort).</summary>
+    Public Property BackgroundThrottleLevel As Integer = 0
+
 
     ' ========= Utilitaires =========
 

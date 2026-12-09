@@ -2022,6 +2022,15 @@
                                                            Foreground="{StaticResource SubtleBrush}"
                                                            TextWrapping="Wrap"
                                                            Margin="0,6,0,0" />
+                                                <ComboBox x:Name="CbBgThrottleLevel"
+                                                          Width="360"
+                                                          HorizontalAlignment="Left"
+                                                          Margin="0,10,0,0"
+                                                          SelectedIndex="0"
+                                                          SelectionChanged="CbBgThrottleLevel_SelectionChanged">
+                                                    <ComboBoxItem Content="Léger : priorité sous la normale + économie (recommandé)" />
+                                                    <ComboBoxItem Content="Fort : priorité inactive + économie (les clients cachés peuvent saccader)" />
+                                                </ComboBox>
                                             </StackPanel>
                                         </StackPanel>
                                     </Grid>
